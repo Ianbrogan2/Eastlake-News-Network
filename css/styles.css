@@ -2589,3 +2589,8 @@ html.enn-egg-lock, body.enn-egg-lock{ overflow:hidden !important; }
 }
 .at-dress.sm .at-dress-name{ font-size:15px; }
 .at-dress.sm .at-dress-wear{ font-size:11.5px; }
+
+/* Home news — live countdown item (days till final week / winter break) */
+.news-item--countdown .cd-lines{display:flex;flex-direction:column;gap:7px;margin-top:3px}
+.news-item--countdown .cd-line{font-size:14.5px;color:var(--text);line-height:1.3}
+.news-item--countdown .cd-line b{font-weight:800;font-size:18px;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:2px}

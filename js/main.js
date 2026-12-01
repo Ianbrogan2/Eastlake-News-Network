@@ -891,9 +891,33 @@ window._ennSessionStart = Date.now(); // capture page-load time for time-on-page
       const b = featEl.querySelector('[data-article]');
       if(b) b.addEventListener('click', () => openArticle(f.title, f.byline, f.article));
     }
+    function cdDaysTill(dateStr){
+      const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles'}));
+      const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+      const p=String(dateStr).split('-').map(Number);
+      return Math.round((new Date(p[0],p[1]-1,p[2]) - t0)/864e5);
+    }
+    function cdLinesHTML(miles){
+      const parts=(miles||[]).map(ms=>{
+        const n=cdDaysTill(ms.date);
+        if(n>1)   return `<div class="cd-line"><b>${n}</b> days till ${nesc(ms.label)}</div>`;
+        if(n===1) return `<div class="cd-line"><b>1</b> day till ${nesc(ms.label)}</div>`;
+        if(n===0) return `<div class="cd-line">${nesc(ms.label)} <b>is today!</b></div>`;
+        return '';
+      }).filter(Boolean);
+      return parts.length ? parts.join('') : `<div class="cd-line">Enjoy the break!</div>`;
+    }
     if(sidebarEl && news.sidebar){
       const items = news.sidebar.filter(s => !s.draft);
       sidebarEl.innerHTML = items.map((s,i) => {
+        if(s.countdown){
+          return `
+        <article class="news-item news-item--countdown reveal right d${i+1}">
+          <div class="cat">${nesc(s.cat||'Countdown')}</div>
+          <div class="cd-lines" id="cd-lines-${i}">${cdLinesHTML(s.countdown.milestones)}</div>
+          ${s.date?`<div class="m">${nesc(s.date)}</div>`:''}
+        </article>`;
+        }
         const clickable = s.link || s.article;
         const attr = s.link ? ` data-link="${nesc(s.link)}"` : s.article ? ` data-idx="${i}"` : '';
         return `
@@ -904,6 +928,8 @@ window._ennSessionStart = Date.now(); // capture page-load time for time-on-page
         </article>`; }).join('');
       sidebarEl.querySelectorAll('[data-link]').forEach(a => a.addEventListener('click', () => window.open(a.dataset.link,'_blank','noopener')));
       sidebarEl.querySelectorAll('[data-idx]').forEach(a => a.addEventListener('click', () => { const s=items[+a.dataset.idx]; openArticle(s.title, (s.cat||'')+(s.date?' · '+s.date:''), s.article); }));
+      const cdItems = items.map((s,i)=>s.countdown?{i:i,m:s.countdown.milestones}:null).filter(Boolean);
+      if(cdItems.length) setInterval(()=>cdItems.forEach(c=>{ const el=document.getElementById('cd-lines-'+c.i); if(el) el.innerHTML=cdLinesHTML(c.m); }),60000);
 
       /* ── Fact of the Day card ───────────────────────────────────
          Picks one fact per day based on Pacific-time day-of-year.
