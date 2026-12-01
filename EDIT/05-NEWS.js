@@ -21,10 +21,14 @@
 // ╚══════════════════════════════════════════════════════════════════╝
 var ENN_NEWS = {
   featured: {
-    tag: 'Titans Athletics · Next Up',
-    title: 'Girls Basketball hosts El Capitan',
-    body: 'Winter sports are in full swing. Next up for the Titans: varsity girls basketball is home against El Capitan on Tuesday, December 1 at 6:30 PM in the Eastlake gym. Students get in free with an ASB card, so come pack the student section. See every winter schedule, and what game is next, on the Athletics page.',
-    byline: 'TEAM ENN · DECEMBER 2026',
+    // autoSport: the front-page story auto-pulls the next upcoming game from
+    // EDIT/25-ATHLETICS.js, so it never goes stale. The fields below are the
+    // fallback shown only if there are no upcoming games (off-season).
+    autoSport: true,
+    tag: 'Titans Athletics',
+    title: 'Titans sports are underway',
+    body: 'Check the Athletics page for the full schedule and what game is coming up next for the Titans.',
+    byline: 'TEAM ENN',
     link: '/#athletics'
   },
   sidebar: [

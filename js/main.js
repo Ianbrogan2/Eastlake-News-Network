@@ -876,8 +876,31 @@ window._ennSessionStart = Date.now(); // capture page-load time for time-on-page
   (function buildNews(){
     const featEl    = $('#news-featured');
     const sidebarEl = $('#news-sidebar');
+    function autoSportFeatured(){
+      const A=(typeof ENN_ATHLETICS!=='undefined')?ENN_ATHLETICS:null;
+      if(!A || A.enabled!=='T' || !A.sports) return null;
+      const cur=A.currentSeason, nowMs=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles'})).getTime();
+      const gt=g=>{ const p=(g.date||'').split('-').map(Number); if(p.length<3||!p[0]) return null;
+        let hh=18,mm=0; const tm=(g.time||'').match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+        if(tm){ hh=(+tm[1])%12; if(/pm/i.test(tm[3]))hh+=12; mm=+tm[2]; } return new Date(p[0],p[1]-1,p[2],hh,mm).getTime(); };
+      let best=null;
+      A.sports.forEach(s=>{ if(cur && (s.season||'fall')!==cur) return;
+        (s.games||[]).forEach(g=>{ if(g.hidden) return; const t=gt(g); if(t==null) return;
+          if(t+3*3600000>=nowMs && (!best||t<best.t)) best={t,g,s}; }); });
+      if(!best) return null;
+      const g=best.g, s=best.s, home=g.ha==='home';
+      const DOWf=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+      const MONf=['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const p=g.date.split('-').map(Number), dd=new Date(p[0],p[1]-1,p[2]);
+      const dateStr=`${DOWf[dd.getDay()]}, ${MONf[dd.getMonth()]} ${dd.getDate()}`;
+      const tm=(g.time&&g.time!=='TBD')?g.time:'';
+      const lvl=(g.level&&g.level!=='Varsity')?' '+g.level:'';
+      const body=`The Titans' next game: ${s.name}${lvl} ${home?'hosts':'faces'} ${g.opponent} ${home?'at home':'on the road'} on ${dateStr}${tm?' at '+tm:''}${(home&&g.location)?', at '+g.location:''}.${home?' Students get in free with an ASB card, so come support the student section.':''} Catch every schedule and what game is next on the Athletics page.`;
+      return { tag:'Titans Athletics · Next Up', title:`${s.name} ${home?'vs':'@'} ${g.opponent}`, body:body, byline:`TITANS ATHLETICS · ${MONf[dd.getMonth()].slice(0,3).toUpperCase()} ${dd.getDate()}`, link:'/#athletics' };
+    }
     if(featEl && news.featured && !news.featured.draft){
-      const f = news.featured;
+      let f = news.featured;
+      if(f.autoSport){ const af=autoSportFeatured(); if(af) f=af; }
       const more = f.link ? `<a class="news-more" href="${nesc(f.link)}" target="_blank" rel="noopener">Read more ↗</a>`
                  : f.article ? `<button class="news-more" type="button" data-article>Read the full story →</button>` : '';
       featEl.innerHTML = `
