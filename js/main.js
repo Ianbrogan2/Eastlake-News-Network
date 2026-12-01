@@ -2116,7 +2116,8 @@ window._ennSessionStart = Date.now(); // capture page-load time for time-on-page
   })();
 
   /* ── Athletics page (EDIT/25-ATHLETICS.js) ────────────────────── */
-  (function buildAthletics(){
+  let atCountTimer=null;
+  function buildAthletics(curSeason){
     const cfg  = (typeof ENN_ATHLETICS !== 'undefined') ? ENN_ATHLETICS : null;
     const root = $('#athletics-root');
     if(!root) return;
@@ -2128,9 +2129,17 @@ window._ennSessionStart = Date.now(); // capture page-load time for time-on-page
     const MON  = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     const ptms = () => new Date(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles'})).getTime();
 
-    const sports = (cfg.sports||[]).filter(s => s && s.games && s.games.length)
+    const allSports = (cfg.sports||[]).filter(s => s && s.games && s.games.length)
       .map(s => Object.assign({}, s, { games: s.games.filter(g => !g.hidden) }))
       .filter(s => s.games.length);
+    const SEASON_ORDER = ['fall','winter','spring'];
+    const SEASON_LABEL = { fall:'Fall', winter:'Winter', spring:'Spring' };
+    const SEASON_SUB   = { fall:'Fall 2026', winter:'Winter 2026\u201327', spring:'Spring 2027' };
+    const seasons = SEASON_ORDER.filter(sn => allSports.some(s => (s.season||'fall')===sn));
+    curSeason = (curSeason && seasons.indexOf(curSeason)>=0) ? curSeason
+              : (cfg.currentSeason && seasons.indexOf(cfg.currentSeason)>=0) ? cfg.currentSeason
+              : (seasons[seasons.length-1] || 'fall');
+    const sports = allSports.filter(s => (s.season||'fall')===curSeason);
     const themeCls = t => 'at--' + (t||'generic');
     const statusText = { postponed:'Postponed', canceled:'Canceled', final:'Final' };
     const offStatus = g => g.status==='canceled' || g.status==='postponed';
@@ -2167,9 +2176,10 @@ window._ennSessionStart = Date.now(); // capture page-load time for time-on-page
 
     root.innerHTML = `
       <section class="at-hero"><div class="container">
-        <div class="eyebrow reveal">${esc(cfg.eyebrow||'Eastlake Titans')}</div>
+        <div class="eyebrow reveal">${esc(cfg.eyebrow||'Eastlake Titans')}${SEASON_SUB[curSeason]?' · '+SEASON_SUB[curSeason]:''}</div>
         <h1 class="reveal d1">${esc(cfg.title||'ATHLETICS')}</h1>
         ${cfg.sub?`<p class="sub reveal d2">${esc(cfg.sub)}</p>`:''}
+        ${seasons.length>1?`<div class="at-seasons">${seasons.map(sn=>`<button class="at-season${sn===curSeason?' on':''}" data-season="${sn}">${SEASON_LABEL[sn]||sn}</button>`).join('')}</div>`:''}
       </div></section>
       <section class="at-body"><div class="container">
         <div id="at-next" class="reveal"></div>
@@ -2211,7 +2221,7 @@ window._ennSessionStart = Date.now(); // capture page-load time for time-on-page
         </div>`;
       const target=parseDT(next.g).getTime();
       const upd=()=>{ const el=$('#at-count'); if(el) el.textContent=fmtCd(target-ptms()); };
-      upd(); setInterval(upd,1000);
+      upd(); if(atCountTimer)clearInterval(atCountTimer); atCountTimer=setInterval(upd,1000);
     })();
 
     /* FILTERS */
@@ -2280,7 +2290,9 @@ window._ennSessionStart = Date.now(); // capture page-load time for time-on-page
           </div>
         </div>`;
     }
-  })();
+    root.querySelectorAll('.at-season').forEach(b=>b.addEventListener('click',()=>{ const sn=b.dataset.season; if(sn!==curSeason) buildAthletics(sn); }));
+  }
+  buildAthletics();
 
   /* ── Period clock (home) — live "what period is it" from EDIT/26 ── */
   /* ── Yearbook hub (EDIT/28-YEARBOOK.js) ────────────────────────── */

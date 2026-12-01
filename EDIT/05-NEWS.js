@@ -21,10 +21,11 @@
 // ╚══════════════════════════════════════════════════════════════════╝
 var ENN_NEWS = {
   featured: {
-    tag: 'From the Newsroom',
-    title: 'This week on The Eastlake Edge',
-    body: 'Our next front-page story is in the works, so check back soon. In the meantime, scan the QR code in the paper to play the murder mystery, and read the latest issue in The Edge.',
-    byline: 'TEAM ENN · DECEMBER 2026'
+    tag: 'Titans Athletics · Next Up',
+    title: 'Girls Basketball hosts El Capitan',
+    body: 'Winter sports are in full swing. Next up for the Titans: varsity girls basketball is home against El Capitan on Tuesday, December 1 at 6:30 PM in the Eastlake gym. Students get in free with an ASB card, so come pack the student section. See every winter schedule, and what game is next, on the Athletics page.',
+    byline: 'TEAM ENN · DECEMBER 2026',
+    link: '/#athletics'
   },
   sidebar: [
     {

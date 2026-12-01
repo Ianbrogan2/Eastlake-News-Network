@@ -2594,3 +2594,9 @@ html.enn-egg-lock, body.enn-egg-lock{ overflow:hidden !important; }
 .news-item--countdown .cd-lines{display:flex;flex-direction:column;gap:7px;margin-top:3px}
 .news-item--countdown .cd-line{font-size:14.5px;color:var(--text);line-height:1.3}
 .news-item--countdown .cd-line b{font-weight:800;font-size:18px;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:2px}
+
+/* Athletics — season tabs (Fall / Winter) */
+.at-seasons{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.at-season{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:9px 20px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,0.02);cursor:pointer;transition:color .18s var(--ease),background .18s var(--ease),border-color .18s var(--ease)}
+.at-season:hover{color:#fff;border-color:var(--border-hi)}
+.at-season.on{background:linear-gradient(180deg,#3b72e8,#1a56db);color:#fff;border-color:transparent}

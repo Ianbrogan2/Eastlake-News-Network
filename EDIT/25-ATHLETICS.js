@@ -17,7 +17,8 @@
 var ENN_ATHLETICS = {
 
   enabled: 'T',
-  eyebrow: 'Eastlake Titans · Fall 2026',
+  eyebrow: 'Eastlake Titans',
+  currentSeason: 'winter',   // ← which season tab opens first
   title:   'TITANS ATHLETICS',
   sub:     'Every Titans schedule in one place — see what game is next, when and where it\'s played, and how to get in.',
 
@@ -319,6 +320,69 @@ var ENN_ATHLETICS = {
         { date:'2026-10-13', time:'3:30 PM', opponent:'Bonita Vista', ha:'home', location:'Enagic', level:'Varsity', result:'', note:'' },
         { date:'2026-10-14', time:'3:30 PM', opponent:'Steele Canyon', ha:'home', location:'Steele Canyon', level:'Varsity', result:'', note:'' },
         { date:'2026-10-15', time:'3:30 PM', opponent:'Mater Dei', ha:'home', location:'Bonita GC', level:'Varsity', result:'', note:'' },
+      ],
+    },
+    {
+      name: 'Girls Basketball', season: 'winter', theme: 'basketball', glyph: '🏀',
+      levels: 'Varsity', coach: '', record: '', home: 'Eastlake HS',
+      games: [
+        { date:'2026-12-01', time:'6:30 PM', opponent:'El Capitan', ha:'home', location:'Eastlake', level:'Varsity', result:'', note:'Non-League' },
+        { date:'2026-12-03', time:'5:30 PM', opponent:'Lincoln', ha:'away', location:'Lincoln', level:'Varsity', result:'', note:'Non-League' },
+        { date:'2026-12-07', time:'6:00 PM', opponent:'Our Lady of Peace', ha:'away', location:'OLP', level:'Varsity', result:'', note:'Non-League' },
+        { date:'2026-12-10', time:'5:30 PM', opponent:'Bishops', ha:'home', location:'Eastlake', level:'Varsity', result:'', note:'Non-League' },
+        { date:'2026-12-12', time:'5:00 PM', opponent:'Morse', ha:'away', location:'Morse', level:'Varsity', result:'', note:'Non-League' },
+        { date:'2026-12-15', time:'7:30 PM', opponent:'Patrick Henry', ha:'away', location:'Patrick Henry', level:'Varsity', result:'', note:'Non-League' },
+      ],
+    },
+    {
+      name: 'Boys Basketball', season: 'winter', theme: 'basketball', glyph: '🏀',
+      levels: 'Freshmen · JV · Varsity', coach: '', record: '', home: 'Eastlake HS',
+      games: [
+        { date:'2026-12-04', time:'7:00 PM', opponent:'Monte Vista', ha:'home', location:'Eastlake', level:'Varsity', result:'', note:'' },
+        { date:'2026-12-07', time:'8:00 PM', opponent:'Mount Miguel', ha:'away', location:'Valhalla', level:'Varsity', result:'', note:'Tournament' },
+        { date:'2026-12-11', time:'7:00 PM', opponent:'Point Loma', ha:'away', location:'Point Loma HS', level:'Varsity', result:'', note:'' },
+      ],
+    },
+    {
+      name: 'Boys Soccer', season: 'winter', theme: 'soccer', glyph: '⚽',
+      levels: 'JV · Varsity', coach: '', record: '', home: 'Eastlake HS',
+      games: [
+        { date:'2026-12-04', time:'3:00 PM', opponent:'St. Augustine', ha:'away', location:'St. Augustine', level:'Varsity', result:'', note:'' },
+        { date:'2026-12-08', time:'5:30 PM', opponent:'San Ysidro', ha:'away', location:'San Ysidro', level:'Varsity', result:'', note:'' },
+      ],
+    },
+    {
+      name: 'Girls Soccer', season: 'winter', theme: 'soccer', glyph: '⚽',
+      levels: 'Novice · JV · Varsity', coach: '', record: '', home: 'Eastlake HS',
+      games: [
+        { date:'2026-12-09', time:'4:00 PM', opponent:'Mt. Carmel', ha:'away', location:'Mount Carmel', level:'Varsity', result:'', note:'' },
+        { date:'2026-12-15', time:'4:00 PM', opponent:'Cathedral', ha:'away', location:'Cathedral', level:'Varsity', result:'', note:'' },
+        { date:'2026-12-16', time:'5:00 PM', opponent:'Westview', ha:'away', location:'Westview', level:'Varsity', result:'', note:'' },
+      ],
+    },
+    {
+      name: 'Boys Wrestling', season: 'winter', theme: 'wrestling', glyph: '🤼',
+      levels: 'JV · Varsity', coach: '', record: '', home: 'Eastlake HS',
+      games: [
+        { date:'2026-12-02', time:'4:00 PM', opponent:'Quad: San Diego, Del Norte, Patrick Henry', ha:'away', location:'Patrick Henry HS', level:'Varsity', result:'', note:'' },
+        { date:'2026-12-10', time:'4:30 PM', opponent:'Quad: Mt. Empire, Green Valley, Cherokee Trail', ha:'home', location:'Eastlake HS', level:'Varsity', result:'', note:'' },
+        { date:'2026-12-19', time:'TBD', opponent:'Clash of the Titans', ha:'home', location:'Eastlake HS', level:'Varsity', result:'', note:'Tournament' },
+      ],
+    },
+    {
+      name: 'Girls Wrestling', season: 'winter', theme: 'wrestling', glyph: '🤼',
+      levels: 'JV · Varsity', coach: '', record: '', home: 'Eastlake HS',
+      games: [
+        { date:'2026-12-04', time:'TBD', opponent:'Tournament', ha:'away', location:'Mar Vista', level:'Var, JV', result:'', note:'' },
+        { date:'2026-12-16', time:'TBD', opponent:'Bonita Vista', ha:'away', location:'Bonita Vista', level:'Varsity', result:'', note:'' },
+      ],
+    },
+    {
+      name: 'Girls Water Polo', season: 'winter', theme: 'waterpolo', glyph: '🤽',
+      levels: 'JV · Varsity', coach: '', record: '', home: 'Eastlake HS',
+      games: [
+        { date:'2026-12-08', time:'TBD', opponent:'El Camino', ha:'away', location:'Wagner Aquatic Center', level:'Varsity & JV', result:'', note:'' },
+        { date:'2026-12-15', time:'TBD', opponent:'Mt. Carmel', ha:'home', location:'Eastlake', level:'Varsity & JV', result:'', note:'' },
       ],
     },
   ],
