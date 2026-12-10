@@ -74,25 +74,5 @@ var ENN_STUDIO_NEWS = {
       link: '',
       theme: 'green'
     },
-    {
-      type: 'news',
-      category: 'FILM',
-      badge: 'DC STUDIOS',
-      headline: 'Clayface',
-      subhead: 'Directed by James Watkins, Screenplay by Mike Flanagan.',
-      body: 'DC Studios\' third feature film, "Clayface," releases in theatres on October 23rd, it stars Tom Rhys Harries as Matt Hagen and Naomi Ackie as Dr. Caitlin Bates. Produced by Matt Reeves and written by Mike Flanagan, this film has a star-studded crew in front and behind the camera.',
-      link: '',
-      theme: 'red'
-    },
-    {
-      type: 'news',
-      category: 'FILM',
-      badge: 'BLUMHOUSE',
-      headline: 'Anything But Ghosts',
-      subhead: 'New horror filmmaking prodigy, Curry Barker, along with Cooper Tomlinson, announces their next project. ',
-      body: 'Directly after the critical and commercial success of "Obsession", Director, Editor, and Producer Curry Barker takes on one more challenge for his sophomore film, recently announced at Blumfest with Cooper Tomlinson, "Anything But Ghosts". Barker has shown his versatility before with his genre-bending ideas between horror and comedy, and now continues to do so as he stars alongside Cooper Tomlinson, Bryce Dallas Howard, and Aaron Paul. He joins a prestigious list of directors who direct and star in their own films, such as Spike Lee, Ben Affleck, Clint Eastwood, and many more. Seth Rogen has spoken highly about Barker in his new film saying he is, "just as good an actor as he is a director"',
-      link: '',
-      theme: 'blue'
-    }
   ]
 };
