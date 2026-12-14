@@ -4,194 +4,166 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Murder on the Polar Express · The Edge</title>
-<meta name="description" content="Frosty the Snowman was found melted on the Coal Room floor of the Polar Express. Eight suspects, one locked-down train and ten minutes to name the killer before you reach the North Pole. A holiday murder mystery from The Edge.">
+<meta name="description" content="Frosty the Snowman was found melted on the Coal Room floor of the Polar Express. Eight suspects, one locked-down train and ten minutes to name the killer. Play it with your printed copy of The Edge.">
 <meta property="og:title" content="Murder on the Polar Express">
-<meta property="og:description" content="Eight suspects. One melted snowman. Ten minutes to the North Pole. Can you name the killer?">
-<meta property="og:type" content="website">
+<meta property="og:description" content="Eight suspects. One melted snowman. Ten minutes to the North Pole.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%82%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Special+Elite&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --night:#0a1430; --night2:#0d1c40; --panel:#14255a; --panel2:#0f1e49;
+    --night:#0a1430; --panel:#14255a; --panel2:#0f1e49;
     --ink:#eaf0ff; --muted:#9aacd6; --faint:#6f82b4;
     --gold:#e7c36a; --gold2:#caa041; --goldInk:#3b2d08;
     --red:#d14545; --redDark:#a52d2d; --danger:#ef6a5e;
     --green:#3fae77; --greenDark:#2c8659;
     --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.07);
-    --paper:#f4ecd8; --paperInk:#2a2318; --paperLine:#cdbf9a;
+    --paper:#f4ecd8; --paperInk:#2a2318;
     --card:#16285f; --cardHi:#1b3072;
     --shadow:0 18px 50px rgba(0,0,0,.45);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
-    background:
-      radial-gradient(1200px 600px at 50% -10%, #16305f 0%, rgba(22,48,95,0) 60%),
+    background:radial-gradient(1200px 600px at 50% -10%, #16305f 0%, rgba(22,48,95,0) 60%),
       linear-gradient(180deg,#0a1430 0%, #0a1733 45%, #081026 100%);
-    background-attachment:fixed;
-    color:var(--ink); font-family:"DM Sans",system-ui,sans-serif;
-    -webkit-font-smoothing:antialiased; line-height:1.5;
+    background-attachment:fixed; color:var(--ink);
+    font-family:"DM Sans",system-ui,sans-serif; -webkit-font-smoothing:antialiased; line-height:1.5;
     min-height:100vh; overflow-x:hidden;
   }
   .snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-  .snow b{position:absolute;top:-10px;color:#fff;opacity:0;border-radius:50%;background:#fff;
-    width:5px;height:5px;animation:fall linear infinite}
+  .snow b{position:absolute;top:-10px;background:#fff;border-radius:50%;width:5px;height:5px;opacity:0;animation:fall linear infinite}
   @keyframes fall{0%{transform:translateY(-10px);opacity:0}10%{opacity:.8}100%{transform:translateY(102vh);opacity:.15}}
   @media (prefers-reduced-motion:reduce){.snow{display:none}}
 
-  .wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 18px}
+  .wrap{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:0 18px}
   h1,h2,h3{font-family:"Oswald",sans-serif;font-weight:600;line-height:1.08;margin:0}
-  .display{font-family:"Bebas Neue",sans-serif;letter-spacing:.015em;font-weight:400}
-  .serifType{font-family:"Special Elite",monospace}
-  .hand{font-family:"Caveat",cursive}
   button{font-family:inherit;cursor:pointer}
   a{color:var(--gold)}
-  .screen{display:none;animation:fade .35s ease}
+  .screen{display:none;animation:fade .3s ease}
   .screen.active{display:block}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .hidden{display:none!important}
 
   .topbar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;
-    padding:14px 18px;max-width:1120px;margin:0 auto;gap:12px}
-  .brand{display:flex;align-items:center;gap:10px;font-family:"Oswald";text-transform:uppercase;
-    letter-spacing:.14em;font-size:12px;color:var(--muted)}
+    padding:14px 18px;max-width:760px;margin:0 auto;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;font-family:"Oswald";text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--muted)}
   .brand b{color:var(--gold);font-weight:600}
   .backlink{font-size:12px;color:var(--muted);text-decoration:none;text-transform:uppercase;letter-spacing:.1em;
     border:1px solid var(--line);padding:7px 12px;border-radius:999px;white-space:nowrap}
   .backlink:hover{border-color:var(--gold);color:var(--gold)}
 
-  #start .hero{text-align:center;padding:16px 0 60px}
-  .kicker{font-family:"Oswald";text-transform:uppercase;letter-spacing:.34em;font-size:13px;color:var(--gold);margin-bottom:18px}
-  #start h1{font-family:"Bebas Neue";font-size:clamp(54px,12vw,118px);line-height:.92;letter-spacing:.01em;
-    color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);margin:4px 0 6px}
+  /* ---------- START ---------- */
+  #start{text-align:center;padding:16px 0 60px}
+  .kicker{font-family:"Oswald";text-transform:uppercase;letter-spacing:.34em;font-size:13px;color:var(--gold);margin-bottom:16px}
+  #start h1{font-family:"Bebas Neue";font-size:clamp(50px,12vw,104px);line-height:.9;color:#fff;margin:4px 0 8px}
   #start h1 span{color:var(--gold)}
-  .leadline{color:var(--muted);max-width:640px;margin:10px auto 0;font-size:17px}
-  .ticketBtn{display:inline-block;border:0;background:none;padding:0;margin:34px auto 10px;cursor:pointer;
+  .leadline{color:var(--muted);max-width:620px;margin:10px auto 0;font-size:16px}
+  .ticketBtn{display:inline-block;border:0;background:none;padding:0;margin:30px auto 8px;cursor:pointer;
     filter:drop-shadow(0 20px 36px rgba(0,0,0,.5));transition:transform .18s ease}
   .ticketBtn:hover{transform:translateY(-4px) rotate(-.6deg)}
-  .ticketBtn img{display:block;width:min(560px,86vw);height:auto;border-radius:10px}
+  .ticketBtn img{display:block;width:min(520px,86vw);height:auto;border-radius:10px}
   .ticketBtn.punched{animation:punch .5s ease}
   @keyframes punch{30%{transform:scale(.97) rotate(-1deg)}100%{transform:none}}
-  .ticketHint{display:block;font-family:"Oswald";text-transform:uppercase;letter-spacing:.2em;
-    font-size:13px;color:var(--gold);margin-top:8px}
-  .board-preview{margin:28px auto 0;max-width:560px;color:var(--faint);font-size:13px}
+  .ticketHint{display:block;font-family:"Oswald";text-transform:uppercase;letter-spacing:.2em;font-size:13px;color:var(--gold);margin-top:8px}
+  .paper-note{margin:22px auto 0;max-width:540px;color:var(--faint);font-size:13.5px;border:1px dashed var(--line);border-radius:12px;padding:12px 16px}
+  .paper-note b{color:var(--muted)}
 
-  .card{background:linear-gradient(180deg,var(--card),var(--panel2));border:1px solid var(--line);
-    border-radius:16px;box-shadow:var(--shadow)}
-  .section-title{font-family:"Oswald";text-transform:uppercase;letter-spacing:.16em;font-size:13px;color:var(--gold);margin-bottom:12px}
+  /* ---------- masthead + tabs ---------- */
+  .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:4px 0 16px;margin-bottom:16px;flex-wrap:wrap}
+  .mast .kick{font-family:"Oswald";text-transform:uppercase;letter-spacing:.28em;font-size:11px;color:var(--gold)}
+  .mast h1{font-family:"Bebas Neue";font-size:clamp(30px,7vw,48px);color:#fff;letter-spacing:.01em;line-height:1}
+  .mast .sub{font-family:"Oswald";font-size:12px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+  .casechip{text-align:right;font-family:"Oswald";text-transform:uppercase;letter-spacing:.14em;font-size:10px;color:var(--faint);line-height:1.7}
+  .casechip b{display:block;font-family:"Bebas Neue";font-size:22px;letter-spacing:.04em;color:var(--gold)}
+  .casechip .cstamp{display:inline-block;border:1.5px solid var(--danger);color:var(--danger);border-radius:5px;padding:2px 7px;margin-top:3px;font-size:9px}
+  .casechip .cstamp.closed{border-color:var(--green);color:var(--green)}
+  .tabs{display:flex;gap:8px;margin-bottom:18px}
+  .tab{flex:1;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);border-radius:10px;
+    padding:11px;font-family:"Oswald";text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+  .tab[aria-selected="true"]{border-color:var(--gold);background:rgba(231,195,106,.1);color:var(--ink)}
 
-  #brief{padding:6px 0 90px}
-  .brief-head{text-align:center;margin:6px 0 24px}
-  .brief-head h2{font-family:"Bebas Neue";font-size:clamp(40px,8vw,74px);color:#fff;letter-spacing:.01em}
-  .brief-head .sub{color:var(--muted);font-size:15px;margin-top:4px}
-  .notice{background:var(--paper);color:var(--paperInk);border-radius:12px;padding:26px 26px 22px;
-    box-shadow:var(--shadow);position:relative;border:1px solid #e4d8b8;max-width:720px;margin:0 auto}
+  /* ---------- file card ---------- */
+  .file{position:relative;background:linear-gradient(180deg,var(--card),var(--panel2));border:1px solid var(--line);
+    border-radius:16px;box-shadow:var(--shadow);padding:24px}
+  .file .pin{position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;
+    background:radial-gradient(circle at 40% 35%,#ffd98a,#b8862a);box-shadow:0 3px 7px rgba(0,0,0,.45)}
+  .swap{animation:swap .35s ease}
+  @keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* ---------- briefing ---------- */
+  .notice{background:var(--paper);color:var(--paperInk);border-radius:12px;padding:24px 24px 20px;position:relative;border:1px solid #e4d8b8}
   .notice::before{content:"";position:absolute;inset:7px;border:1.5px solid rgba(60,45,8,.28);border-radius:8px;pointer-events:none}
-  .notice .nhead{font-family:"Special Elite";font-size:12px;letter-spacing:.08em;color:#6a5a34;text-transform:uppercase;text-align:center}
-  .notice h3{font-family:"Bebas Neue";font-size:40px;text-align:center;letter-spacing:.04em;color:#241c0f;margin:6px 0 2px}
-  .notice .issued{font-family:"Special Elite";font-size:12px;text-align:center;color:#6a5a34;margin-bottom:16px}
-  .notice p{font-size:15.5px;margin:0 0 12px;line-height:1.6}
-  .notice .nevercame{font-style:italic;color:#5a4a22;text-align:center;font-size:16px}
-  .notice .killer{font-family:"Bebas Neue";font-size:30px;letter-spacing:.03em;text-align:center;color:#8a1b1b;margin:14px 0 2px}
-  .notice .stamp{display:inline-block;transform:rotate(-7deg);border:3px double #8a1b1b;color:#8a1b1b;
-    font-family:"Oswald";font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:14px;
-    padding:5px 12px;border-radius:6px;opacity:.82;margin:8px auto 0}
+  .notice .nhead{font-family:"Special Elite";font-size:12px;letter-spacing:.06em;color:#6a5a34;text-transform:uppercase;text-align:center}
+  .notice h3{font-family:"Bebas Neue";font-size:38px;text-align:center;letter-spacing:.04em;color:#241c0f;margin:5px 0 2px}
+  .notice .issued{font-family:"Special Elite";font-size:12px;text-align:center;color:#6a5a34;margin-bottom:14px}
+  .notice p{font-size:15px;margin:0 0 11px;line-height:1.6}
+  .notice .nevercame{font-style:italic;color:#5a4a22;text-align:center;font-size:15.5px}
+  .notice .killer{font-family:"Bebas Neue";font-size:28px;letter-spacing:.03em;text-align:center;color:#8a1b1b;margin:12px 0 2px}
   .notice .stampwrap{text-align:center}
-  .notice .sig{text-align:right;font-family:"Caveat";font-size:26px;color:#3a2f12;margin-top:4px}
+  .notice .stamp{display:inline-block;transform:rotate(-7deg);border:3px double #8a1b1b;color:#8a1b1b;
+    font-family:"Oswald";font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:13px;padding:5px 11px;border-radius:6px;opacity:.82;margin:7px auto 0}
+  .notice .sig{text-align:right;font-family:"Caveat";font-size:25px;color:#3a2f12;margin-top:4px}
 
-  .rules{max-width:720px;margin:26px auto 0}
+  .section-title{font-family:"Oswald";text-transform:uppercase;letter-spacing:.16em;font-size:13px;color:var(--gold);margin:22px 0 12px;text-align:center}
   .rules ol{margin:0;padding:0;counter-reset:r;list-style:none}
-  .rules li{counter-increment:r;position:relative;padding:12px 14px 12px 52px;border:1px solid var(--line2);
-    border-radius:10px;margin-bottom:10px;background:rgba(255,255,255,.02);font-size:15px}
-  .rules li::before{content:counter(r);position:absolute;left:12px;top:50%;transform:translateY(-50%);
-    width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--goldInk);
-    font-family:"Oswald";font-weight:700;display:grid;place-items:center;font-size:15px}
-
-  .startclock{max-width:720px;margin:26px auto 0;text-align:center}
-  .bigbtn{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(180deg,var(--gold),var(--gold2));
-    color:var(--goldInk);border:0;border-radius:14px;padding:18px 34px;font-family:"Oswald";font-weight:700;
-    text-transform:uppercase;letter-spacing:.08em;font-size:20px;box-shadow:0 14px 34px rgba(231,195,106,.28)}
+  .rules li{counter-increment:r;position:relative;padding:11px 14px 11px 50px;border:1px solid var(--line2);border-radius:10px;margin-bottom:9px;background:rgba(255,255,255,.02);font-size:14.5px}
+  .rules li::before{content:counter(r);position:absolute;left:11px;top:50%;transform:translateY(-50%);width:27px;height:27px;border-radius:50%;background:var(--gold);color:var(--goldInk);font-family:"Oswald";font-weight:700;display:grid;place-items:center;font-size:14px}
+  .paper-tip{margin-top:14px;font-size:13.5px;color:var(--muted);background:rgba(231,195,106,.07);border:1px solid rgba(231,195,106,.28);border-radius:10px;padding:12px 14px;text-align:center}
+  .startclock{text-align:center;margin-top:22px}
+  .bigbtn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,var(--gold),var(--gold2));color:var(--goldInk);border:0;border-radius:14px;padding:17px 32px;font-family:"Oswald";font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:19px;box-shadow:0 14px 34px rgba(231,195,106,.28)}
   .bigbtn:hover{filter:brightness(1.05)}
   .bigbtn.ghost{background:none;color:var(--ink);border:1px solid var(--line);box-shadow:none}
-  .startclock .sub{color:var(--muted);font-size:14px;margin-top:12px}
+  .startclock .sub{color:var(--muted);font-size:14px;margin-top:11px}
 
-  #play{padding-bottom:96px}
-  .clockbar{position:sticky;top:0;z-index:20;margin:0 -18px 18px;padding:12px 18px 14px;
-    background:linear-gradient(180deg,rgba(9,18,40,.96),rgba(9,18,40,.82));backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line)}
-  .clockrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;max-width:1120px;margin:0 auto}
-  .clocklabel{font-family:"Oswald";text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--muted)}
-  .clocktime{font-family:"Bebas Neue";font-size:40px;letter-spacing:.02em;color:#fff;line-height:1}
+  /* ---------- clock bar ---------- */
+  .clockbar{position:sticky;top:0;z-index:20;margin:0 -18px 18px;padding:12px 18px 14px;background:linear-gradient(180deg,rgba(9,18,40,.96),rgba(9,18,40,.82));backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .clockrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto}
+  .clocklabel{font-family:"Oswald";text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:var(--muted)}
+  .clocktime{font-family:"Bebas Neue";font-size:38px;color:#fff;line-height:1}
   .clockbar.urgent .clocktime{color:var(--danger)}
-  .track{position:relative;height:30px;max-width:1120px;margin:10px auto 0}
-  .track .rail{position:absolute;left:0;right:0;top:19px;height:3px;border-radius:3px;
-    background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 18px)}
-  .track .ends{position:absolute;left:0;right:0;top:-2px;display:flex;justify-content:space-between;
-    font-family:"Oswald";font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
-  .track .train{position:absolute;top:-2px;font-size:22px;transition:left .6s linear;transform:translateX(-50%)}
+  .track{position:relative;height:28px;max-width:760px;margin:9px auto 0}
+  .track .rail{position:absolute;left:0;right:0;top:18px;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 18px)}
+  .track .ends{position:absolute;left:0;right:0;top:-2px;display:flex;justify-content:space-between;font-family:"Oswald";font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .track .train{position:absolute;top:-2px;font-size:21px;transition:left .6s linear;transform:translateX(-50%)}
   .clockbar.urgent .track .train{animation:chug .5s steps(2) infinite}
   @keyframes chug{50%{transform:translateX(-50%) translateY(-2px)}}
   .lurch{animation:lurch .5s ease}
   @keyframes lurch{20%{transform:translateX(-50%) translateX(14px)}100%{transform:translateX(-50%)}}
 
-  .playgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
-  @media (max-width:900px){.playgrid{grid-template-columns:1fr}}
-
-  .flagtabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
-  .flagtab{flex:1 1 0;min-width:0;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);
-    border-radius:10px;padding:8px 6px;text-align:center;font-family:"Oswald";text-transform:uppercase;
-    letter-spacing:.05em;font-size:11px;position:relative}
-  .flagtab .n{display:block;font-family:"Bebas Neue";font-size:20px;color:var(--faint);line-height:1}
-  .flagtab.cur{border-color:var(--gold);background:rgba(231,195,106,.1);color:var(--ink)}
-  .flagtab.cur .n{color:var(--gold)}
-  .flagtab.done{border-color:var(--greenDark)}
-  .flagtab.done .n{color:var(--green)}
-  .flagtab.forfeit{border-color:var(--redDark)}
-  .flagtab.forfeit .n{color:var(--danger)}
-  .flagtab.locked{opacity:.4}
-  .flagtab .ck{position:absolute;top:3px;right:5px;font-size:11px}
-
-  .qcard{padding:20px}
-  .qtag{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-  .qtag .fnum{font-family:"Bebas Neue";font-size:15px;color:var(--goldInk);background:var(--gold);border-radius:6px;padding:2px 9px;letter-spacing:.03em}
-  .qtag .ftitle{font-family:"Oswald";text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--gold)}
-  .stars{margin-left:auto;font-size:14px;letter-spacing:1px;color:var(--gold)}
-  .stars .off{color:var(--faint);opacity:.5}
-  .qtext{font-size:18px;font-weight:600;margin:6px 0 16px;color:#fff;line-height:1.35}
+  /* ---------- flag card ---------- */
+  .qmeta{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .qmeta .fnum{font-family:"Bebas Neue";font-size:15px;color:var(--goldInk);background:var(--gold);border-radius:6px;padding:2px 9px;letter-spacing:.03em}
+  .qmeta .ftitle{font-family:"Oswald";text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--gold)}
+  .qmeta .stars{margin-left:auto;font-size:14px;letter-spacing:1px;color:var(--gold)}
+  .qmeta .stars .off{color:var(--faint);opacity:.5}
+  .progress{height:4px;border-radius:3px;background:rgba(255,255,255,.08);margin-bottom:16px;overflow:hidden}
+  .progress .fill{height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .4s ease}
+  .qtext{font-size:18px;font-weight:600;margin:4px 0 16px;color:#fff;line-height:1.35}
   .choices{display:flex;flex-direction:column;gap:9px}
-  .choice{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
-    background:var(--cardHi);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:13px 14px;font-size:15px;transition:.12s}
+  .choice{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--cardHi);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:13px 14px;font-size:15px;transition:.12s}
   .choice:hover:not(:disabled){border-color:var(--gold);transform:translateY(-1px)}
-  .choice .key{flex:none;width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.08);
-    display:grid;place-items:center;font-family:"Oswald";font-weight:700;font-size:14px;color:var(--muted)}
+  .choice .key{flex:none;width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-family:"Oswald";font-weight:700;font-size:14px;color:var(--muted)}
   .choice.wrong{opacity:.55;border-color:var(--redDark);background:rgba(180,40,40,.12);text-decoration:line-through;cursor:not-allowed}
   .choice.wrong .key{background:var(--redDark);color:#fff}
   .choice.correct{border-color:var(--green);background:rgba(63,174,119,.16)}
   .choice.correct .key{background:var(--green);color:#06210f}
   .choice:disabled{cursor:default}
-  .choice.sus-cleared .key{outline:2px solid var(--green)}
-  .choice.sus-suspicious .key{outline:2px solid var(--danger)}
   .fb{margin-top:12px;font-size:14px;border-radius:10px;padding:11px 13px;display:none}
   .fb.show{display:block}
   .fb.bad{background:rgba(209,69,69,.14);border:1px solid var(--redDark);color:#ffd9d4}
   .fb.coal{background:rgba(239,106,94,.1);border:1px solid rgba(239,106,94,.4);color:#ffcabf;font-family:"Oswald";letter-spacing:.02em}
 
-  .cluebox{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+  .leads{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
   .clue{background:rgba(231,195,106,.07);border:1px solid rgba(231,195,106,.28);border-radius:10px;padding:12px 13px;margin-bottom:9px}
   .clue .cl{font-family:"Oswald";text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:var(--gold);margin-bottom:4px}
-  .clue p{margin:0 0 8px;font-size:14px}
-  .cluelinks{display:flex;flex-wrap:wrap;gap:7px}
-  .cluelink{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);border-radius:999px;
-    padding:6px 11px;font-size:12.5px;font-family:"Oswald";letter-spacing:.03em}
-  .cluelink:hover{border-color:var(--gold);color:var(--gold)}
-  .clueactions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-  .mini{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);border-radius:9px;
-    padding:9px 14px;font-family:"Oswald";text-transform:uppercase;letter-spacing:.05em;font-size:12px}
+  .clue p{margin:0;font-size:14px}
+  .leadactions{display:flex;gap:9px;flex-wrap:wrap;margin-top:4px}
+  .mini{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);border-radius:9px;padding:10px 15px;font-family:"Oswald";text-transform:uppercase;letter-spacing:.05em;font-size:12px}
   .mini:hover{border-color:var(--gold);color:var(--gold)}
   .mini.gold{background:linear-gradient(180deg,var(--gold),var(--gold2));color:var(--goldInk);border:0;font-weight:700}
   .mini.danger{border-color:var(--redDark);color:var(--danger)}
-  .mini:disabled{opacity:.4;cursor:default}
 
   .answerbox{margin-top:14px;border-radius:12px;padding:15px;background:rgba(63,174,119,.08);border:1px solid var(--greenDark)}
   .answerbox.forf{background:rgba(209,69,69,.08);border-color:var(--redDark)}
@@ -199,174 +171,77 @@
   .answerbox.forf .al{color:var(--danger)}
   .answerbox .ans{font-weight:700;color:#fff;margin-bottom:7px;font-size:15.5px}
   .answerbox .exp{font-size:14px;color:var(--muted);line-height:1.6}
-  .newev{margin-top:12px;background:rgba(231,195,106,.1);border:1px solid rgba(231,195,106,.4);border-radius:10px;padding:12px 13px;font-size:14px}
 
-  .invtabs{display:flex;gap:6px;margin-bottom:12px}
-  .invtab{flex:1;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);border-radius:10px;
-    padding:9px 6px;font-family:"Oswald";text-transform:uppercase;letter-spacing:.06em;font-size:12px}
-  .invtab.cur{border-color:var(--gold);background:rgba(231,195,106,.1);color:var(--ink)}
-  .invtab .bdg{display:inline-block;background:var(--green);color:#06210f;font-size:9px;border-radius:999px;padding:1px 6px;margin-left:5px;font-weight:700;vertical-align:1px}
-  .invpanel{padding:16px}
-  .invpanel h3.pt{font-family:"Oswald";text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--gold);margin-bottom:4px}
-  .invpanel .pintro{color:var(--muted);font-size:13.5px;margin-bottom:14px}
-
-  .car{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;background:rgba(255,255,255,.02)}
-  .carhead{display:flex;align-items:center;gap:11px;padding:12px 13px;width:100%;background:none;border:0;color:var(--ink);text-align:left}
-  .carhead:hover{background:rgba(255,255,255,.03)}
-  .carhead .cn{font-family:"Bebas Neue";font-size:13px;color:var(--goldInk);background:var(--muted);border-radius:6px;width:24px;height:24px;display:grid;place-items:center;flex:none}
-  .carhead .nm{font-family:"Oswald";font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:15px}
-  .carhead .meta{margin-left:auto;font-size:11px;color:var(--faint);font-family:"Oswald";letter-spacing:.05em;text-transform:uppercase}
-  .carhead .chev{margin-left:8px;color:var(--faint);transition:.2s}
-  .car.open .chev{transform:rotate(90deg)}
-  .car.crime .cn{background:var(--red);color:#fff}
-  .car.locked{opacity:.75}
-  .carbody{display:none;padding:0 13px 12px 13px}
-  .car.open .carbody{display:block}
-  .cardesc{font-size:13px;color:var(--muted);margin:2px 0 10px}
-  .exlist{display:flex;flex-direction:column;gap:7px}
-  .exbtn{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);
-    background:rgba(255,255,255,.03);color:var(--ink);border-radius:9px;padding:9px 11px;font-size:13.5px}
-  .exbtn:hover{border-color:var(--gold)}
-  .exbtn .ei{font-family:"Bebas Neue";font-size:13px;color:var(--gold);flex:none;width:30px}
-  .exbtn .ek{margin-left:auto;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);font-family:"Oswald"}
-  .locknote{font-size:13px;color:var(--muted);background:rgba(255,255,255,.03);border:1px dashed var(--line);border-radius:9px;padding:11px}
-
-  .susgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  @media (max-width:420px){.susgrid{grid-template-columns:repeat(2,1fr)}}
-  .sus{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--cardHi);text-align:left;color:var(--ink);padding:0}
-  .sus:hover{border-color:var(--gold)}
-  .sus .ph{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top center;display:block;background:#0b1836}
-  .sus .nm{padding:7px 9px 3px;font-family:"Oswald";font-weight:600;font-size:13px;line-height:1.1}
-  .sus .wh{padding:0 9px 9px;font-size:11px;color:var(--faint)}
-  .sus .mk{display:block;height:4px}
-  .sus.m-cleared{border-color:var(--green)} .sus.m-cleared .mk{background:var(--green)}
-  .sus.m-suspicious{border-color:var(--danger)} .sus.m-suspicious .mk{background:var(--danger)}
-  .sus.m-unsure .mk{background:var(--gold)}
-  .sus.victim{grid-column:1/-1;display:flex;align-items:center;gap:12px}
-  .sus.victim .ph{width:84px;height:84px;aspect-ratio:auto;flex:none;object-position:center}
-  .sus.victim .vbody{padding:8px 8px 8px 0}
-  .sus.victim .vt{font-family:"Oswald";font-weight:600;font-size:14px}
-  .sus.victim .vs{font-size:11px;color:var(--faint)}
-  .sus.victim .vd{font-size:12px;color:var(--muted);margin-top:3px}
-
-  .cfblock{margin-bottom:16px}
-  .timeline{list-style:none;margin:0;padding:0}
-  .timeline li{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line2);font-size:14px}
-  .timeline li b{font-family:"Oswald";color:var(--gold);min-width:78px;flex:none;font-weight:600;font-size:13px}
-  .clip{background:var(--paper);color:var(--paperInk);border-radius:8px;padding:16px;border:1px solid #e0d4b2;box-shadow:var(--shadow);position:relative}
-  .clip .ch{font-family:"Oswald";text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:#8a1b1b;border-bottom:2px solid #8a1b1b;padding-bottom:5px;margin-bottom:9px}
-  .clip h4{font-family:"Special Elite";font-size:15px;margin:0 0 6px;color:#241c0f}
-  .clip p{font-family:"Special Elite";font-size:13px;line-height:1.55;margin:0}
-  .clip .cap{font-size:11.5px;color:#6a5a34;margin-top:9px;font-style:italic;font-family:"DM Sans"}
-
-  .modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;
-    background:rgba(4,8,20,.72);backdrop-filter:blur(4px)}
-  .modal.open{display:flex;animation:fade .2s ease}
-  .modal .box{background:linear-gradient(180deg,#16285f,#0f1e49);max-width:560px;width:100%;max-height:92vh;overflow:auto;
-    border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
-  .mclose{position:sticky;top:0;float:right;margin:10px 10px -40px 0;z-index:2;background:rgba(0,0,0,.4);
-    border:1px solid var(--line);color:#fff;border-radius:50%;width:34px;height:34px;font-size:18px;line-height:1}
-  .mbody{padding:20px}
-  .exhdr{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
-  .exhdr .ei{font-family:"Bebas Neue";font-size:16px;color:var(--goldInk);background:var(--gold);border-radius:6px;padding:2px 9px}
-  .exhdr .ek{font-family:"Oswald";text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:var(--faint)}
-  .modal h3.ext{font-family:"Oswald";font-weight:600;font-size:22px;margin:4px 0 10px;color:#fff}
-  .photoframe{background:#fff;padding:10px 10px 14px;border-radius:4px;transform:rotate(-1deg);box-shadow:var(--shadow);margin:6px auto 14px;max-width:460px}
-  .photoframe img{width:100%;display:block;border-radius:2px}
-  .photoframe .plabel{font-family:"Caveat";color:#2a2318;font-size:19px;text-align:center;margin-top:7px}
-  .excap{font-size:14px;color:var(--muted);line-height:1.6}
-  .excap b{color:var(--ink)}
-
-  .doc{background:var(--paper);color:var(--paperInk);border-radius:6px;padding:20px 22px;box-shadow:var(--shadow);
-    font-family:"Special Elite",monospace;position:relative;line-height:1.6}
-  .doc.lined{background:linear-gradient(var(--paper) 95%, #e8dcbf 95%);background-size:100% 30px}
-  .doc h4{font-family:"Special Elite";font-size:16px;margin:0 0 4px;text-align:center;letter-spacing:.02em}
-  .doc .dsub{text-align:center;font-size:12px;color:#6a5a34;margin-bottom:12px}
-  .doc .row{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:13.5px;border-bottom:1px dotted var(--paperLine)}
-  .doc .row .t{color:#6a5a34;min-width:70px}
-  .doc table{width:100%;border-collapse:collapse;font-size:13px}
-  .doc th,.doc td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--paperLine)}
-  .doc th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#6a5a34}
-  .doc .name{font-weight:700;margin-top:9px}
-  .doc .sub{font-size:13px;color:#4a3d1f;margin:1px 0 0 10px}
-  .doc .sig{text-align:right;font-family:"Caveat";font-size:22px;margin-top:10px}
-  .doc .crayon{font-family:"Caveat";color:#b4202a;font-size:26px;transform:rotate(-3deg);margin-top:12px;font-weight:700}
-  .doc.letter{background:#f7f0df}
-  .doc .seal{position:absolute;right:16px;bottom:14px;width:46px;height:46px;border-radius:50%;
-    background:radial-gradient(circle at 40% 35%,#d64b4b,#8a1b1b);box-shadow:0 3px 8px rgba(0,0,0,.3);
-    display:grid;place-items:center;color:#fff;font-family:"Caveat";font-size:20px;transform:rotate(-8deg)}
-  .doc .todo{list-style:none;padding:0;margin:0}
-  .doc .todo li{padding:5px 0;font-size:15px;font-family:"Caveat";font-weight:600}
-  .doc .todo li::before{content:"\2610  ";color:#6a5a34}
-  .doc .todo li.done{color:#3a6b3a}
-  .doc .todo li.done::before{content:"\2611  ";color:#3a6b3a}
-  .doc.sign{background:#b4202a;color:#fff;text-align:center;border:4px solid #fff;outline:2px solid #b4202a;border-radius:4px}
-  .doc.sign h4{color:#fff;font-size:26px;letter-spacing:.06em}
-  .doc.sign p{font-size:13px}
-  .excap.center{text-align:center;margin-top:12px}
-
-  .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;
-    background:rgba(9,18,40,.97);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-  .bottomnav .bn{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:520px;margin:0 auto}
-  .bnbtn{border:0;background:none;color:var(--muted);border-radius:10px;padding:7px 4px;font-family:"Oswald";
-    text-transform:uppercase;letter-spacing:.04em;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}
-  .bnbtn .ic{font-size:18px}
-  .bnbtn.cur{color:var(--gold);background:rgba(231,195,106,.1)}
-  .backtoflag{display:none;margin-bottom:12px}
-  @media (max-width:900px){
-    .bottomnav{display:block}
-    #play{padding-bottom:84px}
-    .playgrid{display:block}
-    .flagcol,.invcol{display:none}
-    .flagcol.show,.invcol.show{display:block}
-    .invtabs{display:none}
-    .backtoflag.show{display:inline-flex}
-  }
-
-  #end{padding:10px 0 80px}
-  .endwrap{max-width:720px;margin:0 auto}
-  .endart{width:100%;border-radius:16px;display:block;box-shadow:var(--shadow);border:1px solid var(--line)}
-  .endkick{font-family:"Oswald";text-transform:uppercase;letter-spacing:.3em;font-size:13px;margin:22px 0 6px;text-align:center}
+  /* ---------- result ---------- */
+  .endart{width:100%;border-radius:14px;display:block;box-shadow:var(--shadow);border:1px solid var(--line);margin-bottom:6px}
+  .endkick{font-family:"Oswald";text-transform:uppercase;letter-spacing:.3em;font-size:12px;margin:18px 0 6px;text-align:center}
   .endkick.win{color:var(--green)} .endkick.lose{color:var(--danger)}
-  #end h2.et{font-family:"Bebas Neue";font-size:clamp(44px,9vw,84px);text-align:center;color:#fff;letter-spacing:.01em;line-height:.95}
-  .endstamp{text-align:center;margin:10px 0 18px}
-  .endstamp span{display:inline-block;transform:rotate(-5deg);border:3px double currentColor;font-family:"Oswald";font-weight:700;
-    text-transform:uppercase;letter-spacing:.12em;font-size:16px;padding:6px 16px;border-radius:7px}
+  .et{font-family:"Bebas Neue";font-size:clamp(40px,9vw,70px);text-align:center;color:#fff;line-height:.95}
+  .endstamp{text-align:center;margin:8px 0 16px}
+  .endstamp span{display:inline-block;transform:rotate(-5deg);border:3px double currentColor;font-family:"Oswald";font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:15px;padding:5px 15px;border-radius:7px}
   .endstamp.win span{color:var(--green)} .endstamp.lose span{color:var(--danger)}
-  .endstory{font-size:16px;line-height:1.7;color:var(--ink)}
-  .endstory p{margin:0 0 13px}
+  .endstory{font-size:15.5px;line-height:1.7}
+  .endstory p{margin:0 0 12px}
   .endstory .q{color:var(--gold);font-style:italic}
-  .endlast{font-family:"Oswald";font-weight:600;font-size:20px;text-align:center;color:var(--gold);margin:6px 0 24px}
+  .endlast{font-family:"Oswald";font-weight:600;font-size:19px;text-align:center;color:var(--gold);margin:4px 0 20px}
 
-  .rankcard{text-align:center;padding:22px;margin:4px 0 20px}
+  .lineup{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
+  @media (max-width:520px){.lineup{grid-template-columns:repeat(2,1fr)}}
+  .mug{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--cardHi);text-align:center}
+  .mug .face{position:relative;aspect-ratio:1/1;overflow:hidden;background:#0b1836}
+  .mug .face img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .mug .gstamp,.mug .cleared{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);font-family:"Oswald";font-weight:700;letter-spacing:.08em;font-size:13px;padding:3px 8px;border-radius:5px;opacity:0;transition:opacity .4s ease .2s}
+  .mug .gstamp{border:2.5px solid var(--danger);color:#fff;background:rgba(160,30,30,.55)}
+  .mug .cleared{border:2px solid var(--green);color:#cffde4;background:rgba(20,70,45,.45);font-size:11px}
+  .lineup.reveal .gstamp,.lineup.reveal .cleared{opacity:1}
+  .mug.guilty{border-color:var(--danger)}
+  .mug .nm{font-family:"Oswald";font-weight:600;font-size:12px;padding:6px 4px 1px;line-height:1.1}
+  .mug .tg{font-size:10px;color:var(--faint);padding:0 4px 7px}
+
+  .rankcard{text-align:center;padding:20px;margin:6px 0 18px;background:linear-gradient(180deg,var(--card),var(--panel2));border:1px solid var(--line);border-radius:14px}
   .rankcard .rl{font-family:"Oswald";text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--muted)}
-  .rankcard .starsbig{font-size:26px;letter-spacing:3px;color:var(--gold);margin:8px 0}
+  .rankcard .starsbig{font-size:24px;letter-spacing:2px;color:var(--gold);margin:8px 0}
   .rankcard .starsbig .off{color:var(--faint);opacity:.4}
-  .rankcard .rank{font-family:"Bebas Neue";font-size:34px;color:#fff;letter-spacing:.02em;margin-top:4px}
+  .rankcard .rank{font-family:"Bebas Neue";font-size:32px;color:#fff;margin-top:4px}
   .rankcard .rsub{color:var(--muted);font-size:14px;margin-top:4px}
-  .rankcard .spare{margin-top:10px;font-size:14px;color:var(--green);font-family:"Oswald";letter-spacing:.04em}
+  .rankcard .spare{margin-top:9px;font-size:14px;color:var(--green);font-family:"Oswald";letter-spacing:.04em}
 
-  .resultticket{background:var(--paper);color:var(--paperInk);border-radius:12px;padding:18px;box-shadow:var(--shadow);margin-bottom:18px;position:relative}
-  .resultticket .rt-h{font-family:"Bebas Neue";font-size:22px;text-align:center;letter-spacing:.03em;color:#241c0f}
-  .flagresults{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
-  .fr{font-family:"Oswald";font-size:12px;border-radius:7px;padding:5px 9px;border:1px solid #c9bb95;background:#fff7e6}
-  .fr b{display:block;font-size:10px;color:#6a5a34;text-transform:uppercase;letter-spacing:.06em}
-  .fr .fs{color:#8a6b14;font-weight:700}
-  .endactions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-  .reveal{margin-top:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .reveal>button{width:100%;background:rgba(255,255,255,.03);border:0;color:var(--ink);padding:14px 16px;text-align:left;
-    font-family:"Oswald";text-transform:uppercase;letter-spacing:.06em;font-size:13px;display:flex;justify-content:space-between}
+  .namewrap{margin:4px 0 16px;text-align:center}
+  .namewrap label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px;font-family:"Oswald";text-transform:uppercase;letter-spacing:.06em}
+  .answer-row{display:flex;gap:8px;max-width:420px;margin:0 auto}
+  .code-in{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:12px 14px;font-family:"Oswald";letter-spacing:.06em;font-size:15px;text-transform:uppercase}
+  .code-in:focus{outline:none;border-color:var(--gold)}
+  .nerr{min-height:18px;font-size:12.5px;color:var(--danger);margin-top:6px}
+  .endactions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px}
+  .reveal{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .reveal>button{width:100%;background:rgba(255,255,255,.03);border:0;color:var(--ink);padding:14px 16px;text-align:left;font-family:"Oswald";text-transform:uppercase;letter-spacing:.06em;font-size:13px;display:flex;justify-content:space-between}
   .reveal .rc{display:none;padding:0 16px 16px}
   .reveal.open .rc{display:block}
   .reveal .rc h4{font-family:"Oswald";text-transform:uppercase;letter-spacing:.1em;font-size:12px;color:var(--gold);margin:14px 0 6px}
-  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);z-index:80;
-    background:var(--gold);color:var(--goldInk);font-family:"Oswald";font-weight:600;letter-spacing:.03em;
-    padding:11px 18px;border-radius:999px;box-shadow:var(--shadow);opacity:0;transition:.3s;pointer-events:none}
+  .timeline{list-style:none;margin:0;padding:0}
+  .timeline li{display:flex;gap:12px;padding:7px 0;border-bottom:1px solid var(--line2);font-size:13.5px}
+  .timeline li b{font-family:"Oswald";color:var(--gold);min-width:74px;flex:none;font-weight:600;font-size:12.5px}
+
+  /* ---------- board ---------- */
+  .board-head{text-align:center;margin-bottom:14px}
+  .board-head h2{font-family:"Bebas Neue";font-size:40px;color:#fff;letter-spacing:.03em}
+  .board-head .hn{font-size:12.5px;color:var(--muted);font-family:"Oswald";letter-spacing:.04em}
+  .lb{list-style:none;margin:0;padding:0}
+  .lb li{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line2);border-radius:10px;margin-bottom:8px;background:rgba(255,255,255,.02)}
+  .lb li.you{border-color:var(--gold);background:rgba(231,195,106,.08)}
+  .lb .rk{font-family:"Bebas Neue";font-size:22px;color:var(--gold);min-width:28px}
+  .lb .who{flex:1;font-family:"Oswald";font-weight:600;letter-spacing:.02em}
+  .lb .who small{display:block;font-weight:400;font-size:11px;color:var(--faint);letter-spacing:0;font-family:"DM Sans"}
+  .lb .st{color:var(--gold);font-size:14px;letter-spacing:1px}
+  .lb .tm{font-family:"Oswald";color:var(--muted);font-size:13px;min-width:48px;text-align:right}
+  .lb .empty{color:var(--faint);text-align:center;padding:30px 10px}
+  .admin-bar{margin-top:14px;display:flex;gap:8px;justify-content:center}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);z-index:80;background:var(--gold);color:var(--goldInk);font-family:"Oswald";font-weight:600;letter-spacing:.03em;padding:11px 18px;border-radius:999px;box-shadow:var(--shadow);opacity:0;transition:.3s;pointer-events:none}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .flashcoal{position:fixed;inset:0;z-index:70;pointer-events:none;background:transparent}
   .flashcoal.go{animation:coal .5s ease}
-  @keyframes coal{0%{background:rgba(239,106,94,.22)}100%{background:rgba(239,106,94,0)}}
-  .sronly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @keyframes coal{0%{background:rgba(239,106,94,.2)}100%{background:rgba(239,106,94,0)}}
 </style>
 </head>
 <body>
@@ -379,194 +254,98 @@
 
 <main class="wrap">
 
+  <!-- ===== START ===== -->
   <section class="screen active" id="start">
-    <div class="hero">
-      <div class="kicker">The Edge · Holiday Murder Mystery</div>
-      <h1>Murder on the<br><span>Polar Express</span></h1>
-      <p class="leadline">Frosty the Snowman was found melted on the Coal Room floor. Eight suspects, one locked-down train, and ten minutes to name the killer before you reach the North Pole.</p>
-      <button class="ticketBtn" id="ticketBtn" aria-label="Tap your ticket to board">
-        <img src="img/ticket.webp" alt="Golden boarding ticket: The Edge Murder Mystery, No. 1225, Admit one, Departs 11:30 PM, Arrives North Pole" width="560">
-        <span class="ticketHint" id="ticketHint">Tap your ticket to board →</span>
-      </button>
-      <p class="leadline" style="font-size:15px;margin-top:4px">You have 10 minutes to find Frosty's killer before the train reaches the North Pole.</p>
-      <p class="board-preview" id="bestline"></p>
-    </div>
+    <div class="kicker">The Edge · Holiday Murder Mystery</div>
+    <h1>Murder on the<br><span>Polar Express</span></h1>
+    <p class="leadline">Frosty the Snowman was found melted on the Coal Room floor. Eight suspects, one locked-down train, and ten minutes to name the killer before you reach the North Pole.</p>
+    <button class="ticketBtn" id="ticketBtn" aria-label="Tap your ticket to board">
+      <img src="img/ticket.webp" alt="Golden boarding ticket: The Edge Murder Mystery, No. 1225, Admit one, Departs 11:30 PM, Arrives North Pole" width="520">
+      <span class="ticketHint" id="ticketHint">Tap your ticket to board →</span>
+    </button>
+    <p class="paper-note">📰 <b>Play with your printed copy of The Edge.</b> The eight statements and all the evidence are on page 11 (and the Conductor's notice is on the Politics page). Keep it beside you — this screen is just the clock and the questions.</p>
   </section>
 
-  <section class="screen" id="brief">
-    <div class="brief-head">
-      <h2>All Aboard</h2>
-      <div class="sub">The Polar Express · Christmas Eve · 12:01 AM</div>
-    </div>
-    <div class="notice" id="noticeCard"></div>
-    <div class="rules">
-      <div class="section-title" style="text-align:center">Five Rules</div>
-      <ol id="rulesList"></ol>
-    </div>
-    <div class="startclock">
-      <button class="bigbtn" id="startClockBtn">▶ Start the clock</button>
-      <div class="sub">10:00 to the North Pole. The clock starts when you press the button.</div>
-    </div>
-  </section>
+  <!-- ===== GAME (masthead + tabs) ===== -->
+  <div id="gamewrap" class="hidden">
+    <header class="mast">
+      <div class="brand-block">
+        <div class="kick">The Edge · Holiday Murder Mystery</div>
+        <h1>Murder on the Polar Express</h1>
+        <div class="sub">Frosty melted · Christmas Eve · 12:01 AM</div>
+      </div>
+      <div class="casechip">Case File<b>EHS-1225</b><span class="cstamp" id="caseStamp">Open · Unsolved</span></div>
+    </header>
 
-  <section class="screen" id="play">
-    <div class="clockbar" id="clockbar">
-      <div class="clockrow">
-        <div class="clocklabel">The Express will arrive at the North Pole in</div>
-        <div class="clocktime" id="clockTime">10:00</div>
-      </div>
-      <div class="track">
-        <div class="rail"></div>
-        <div class="ends"><span>Lockdown 12:01 AM</span><span>North Pole</span></div>
-        <div class="train" id="train" style="left:0%">🚂</div>
-      </div>
-    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab" id="tab-case" role="tab" aria-selected="true">The Case</button>
+      <button class="tab" id="tab-board" role="tab" aria-selected="false">The Board</button>
+    </nav>
 
-    <div class="playgrid">
-      <div class="flagcol show" id="flagcol">
-        <div class="flagtabs" id="flagtabs"></div>
-        <div class="card qcard" id="qcard"></div>
-      </div>
-      <div class="invcol" id="invcol">
-        <button class="mini backtoflag" id="backToFlag">← Back to the flag</button>
-        <div class="invtabs" id="invtabs">
-          <button class="invtab cur" data-inv="train">🚂 Search the train</button>
-          <button class="invtab" data-inv="suspects">Suspects</button>
-          <button class="invtab" data-inv="casefile">Case file</button>
+    <!-- THE CASE -->
+    <section id="view-case">
+      <!-- briefing -->
+      <div class="screen active" id="brief">
+        <div class="notice" id="noticeCard"></div>
+        <div class="section-title">How to play</div>
+        <div class="rules"><ol id="rulesList"></ol></div>
+        <div class="paper-tip" id="paperTip">🎟️ You have your printed page 11 in hand. The clock does not start until you press the button below.</div>
+        <div class="startclock">
+          <button class="bigbtn" id="startClockBtn">▶ Start the clock</button>
+          <div class="sub">10:00 to the North Pole.</div>
         </div>
-        <div class="card invpanel" id="invpanel"></div>
       </div>
-    </div>
-  </section>
 
-  <section class="screen" id="end"></section>
+      <!-- play -->
+      <div class="screen" id="play">
+        <div class="clockbar" id="clockbar">
+          <div class="clockrow">
+            <div class="clocklabel">The Express will arrive at the North Pole in</div>
+            <div class="clocktime" id="clockTime">10:00</div>
+          </div>
+          <div class="track">
+            <div class="rail"></div>
+            <div class="ends"><span>Lockdown 12:01 AM</span><span>North Pole</span></div>
+            <div class="train" id="train" style="left:0%">🚂</div>
+          </div>
+        </div>
+        <div class="file" id="qfile"><span class="pin"></span><div id="qslot"></div></div>
+      </div>
+
+      <!-- result -->
+      <div class="screen" id="result"></div>
+    </section>
+
+    <!-- THE BOARD -->
+    <section id="view-board" class="hidden">
+      <div class="board-head"><h2>THE BOARD</h2><div class="hn">most stars sits up top, then the most time to spare</div></div>
+      <ul class="lb" id="lbList"></ul>
+      <div class="admin-bar"><button class="mini" id="adminToggle">Manage board</button><button class="mini danger hidden" id="clearBtn">Clear all</button></div>
+    </section>
+  </div>
 </main>
 
-<nav class="bottomnav" id="bottomnav" aria-label="Game sections">
-  <div class="bn">
-    <button class="bnbtn cur" data-nav="flag"><span class="ic">🏁</span>Flag</button>
-    <button class="bnbtn" data-nav="train"><span class="ic">🚂</span>Train</button>
-    <button class="bnbtn" data-nav="suspects"><span class="ic">🕵️</span>Suspects</button>
-    <button class="bnbtn" data-nav="casefile"><span class="ic">🗂️</span>Case file</button>
-  </div>
-</nav>
-
-<div class="modal" id="modal"><div class="box"><button class="mclose" id="mclose" aria-label="Close">×</button><div class="mbody" id="mbody"></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="flashcoal" id="flashcoal"></div>
 
 <script>
 "use strict";
-var VICTIM = {
-  name:"Frosty the Snowman", song:"Frosty the Snowman", img:"img/frosty.webp",
-  desc:"Couldn't drink hot cocoa without melting, so he went to check the flickering lights at 11:30 PM. Found melted on the Coal Room floor at midnight."
-};
+
+/* ===== DATA ===== */
+var ADMIN_PASS = "edge-admin";
 var SUSPECTS = [
-  {id:"rudolph", name:"Rudolph", initials:"R", img:"img/01-rudolph.webp", role:"Santa's lead reindeer. Riding up front tonight.", song:"Rudolph the Red-Nosed Reindeer", where:"In the Engine with the Engineer",
-   alibi:"The snow was so thick that the tracks disappeared, so I lit up the rails for our brave Engineer. I stood in the Engine from cocoa till twelve. If you don't believe me, just ask him yourself."},
-  {id:"drummer", name:"Little Drummer Boy", initials:"DB", img:"img/02-drummer-boy.webp", role:"The train's one-boy band.", song:"The Little Drummer Boy", where:"Drumming in the Dining Car",
-   alibi:"They wanted a song while the cocoa was poured, so I drummed in the Dining Car. Nobody got bored. I kept up the rhythm from first cup to last, and I never stopped once, not too slow, not too fast."},
-  {id:"heroboy", name:"Hero Boy", initials:"HB", img:"img/03-hero-boy.webp", role:"The kid from the Polar Express who finally believes.", song:"Believe (from The Polar Express)", where:"Drinking cocoa in the Dining Car",
-   alibi:"My ticket was punched, so I sat in my seat with a mug of hot cocoa. Two refills. A treat! I never left the Dining Car. I'm telling you true. I came here to meet Santa. I believe. Don't you?"},
-  {id:"scrooge", name:"Ebenezer Scrooge", initials:"S", img:"img/04-scrooge.webp", role:"Hates Christmas. Found the body.", song:"We Wish You a Merry Christmas (with a grumpy twist)", where:"Complaining in the Dining Car",
-   alibi:"I won't go until I get my refund! I won't go until I get my refund! I complained in the Dining Car all through the night. At midnight I went to fix the lights, and found that dreadful sight."},
-  {id:"hippo", name:"The Hippo", initials:"H", img:"img/05-hippo.webp", role:"Everybody's Christmas wish. Always hungry.", song:"I Want a Hippopotamus for Christmas", where:"Eating in the Dining Car",
-   alibi:"Everyone wants a hippo for Christmas, it's true. But tonight this hippo wanted snacks. (Maybe a few.) I sat in the Dining Car, plate after plate. Check the waiter's tab. I was busy. I ate."},
-  {id:"nutcracker", name:"The Nutcracker", initials:"N", img:"img/06-nutcracker.webp", role:"Wooden soldier. Never off duty.", song:"Dance of the Sugar Plum Fairy (no words, just bells)", where:"Guarding the Toy Car",
-   alibi:"My song has no words, so I'll keep this short and tight: I guarded the Toy Car for all of the night. I counted each present and signed every sheet, standing straight at my post. I never moved my feet."},
-  {id:"grinch", name:"The Grinch", initials:"G", img:"img/07-grinch.webp", role:"Green, grumpy, and allergic to cheer.", song:"You're a Mean One, Mr. Grinch", where:"Sulking in the Sleeper Car",
-   alibi:"While you all slurped cocoa, I fled from the cheer to the Sleeper Car, sulking. I never left there. Was I up to some mischief? Perhaps just a smidge. But melting a snowman? Too mean, even for a Grinch."},
-  {id:"buddy", name:"Buddy the Elf", initials:"B", img:"img/08-buddy.webp", role:"Santa's biggest fan. Extremely cheerful.", song:"Baby, It's Cold Outside (from Elf)", where:"On the caboose platform",
-   alibi:"I slipped out the back for the very best view: the caboose platform, where the icy wind blew. I watched the snow fall the whole cocoa hour through, and I never went near that Coal Room. It's true!"}
+  {id:"rudolph", name:"Rudolph", initials:"R", img:"img/01-rudolph.webp", tag:"In the Engine"},
+  {id:"drummer", name:"Little Drummer Boy", initials:"DB", img:"img/02-drummer-boy.webp", tag:"Dining Car"},
+  {id:"heroboy", name:"Hero Boy", initials:"HB", img:"img/03-hero-boy.webp", tag:"Dining Car"},
+  {id:"scrooge", name:"Ebenezer Scrooge", initials:"S", img:"img/04-scrooge.webp", tag:"Dining Car"},
+  {id:"hippo", name:"The Hippo", initials:"H", img:"img/05-hippo.webp", tag:"Dining Car"},
+  {id:"nutcracker", name:"The Nutcracker", initials:"N", img:"img/06-nutcracker.webp", tag:"Toy Car"},
+  {id:"grinch", name:"The Grinch", initials:"G", img:"img/07-grinch.webp", tag:"Sleeper Car"},
+  {id:"buddy", name:"Buddy the Elf", initials:"B", img:"img/08-buddy.webp", tag:"Caboose platform?", guilty:true}
 ];
-var DOCS = {
-  1:'<div class="doc lined"><h4>Engineer\'s Log</h4><div class="dsub">Christmas Eve</div>'+
-     '<div class="row"><span class="t">11:00 PM</span><span>Blizzard getting worse. Can\'t see the rails.</span></div>'+
-     '<div class="row"><span class="t">11:05 PM</span><span>Rudolph came up to the cab to light the track. Good lad.</span></div>'+
-     '<div class="row"><span class="t">11:30 PM</span><span>Cab lights flickering. Engine running fine.</span></div>'+
-     '<div class="row"><span class="t">11:40 PM</span><span>Somebody back by the Coal Room is shoveling coal into the furnace like crazy. Not me, not Rudolph. We\'re both up here.</span></div>'+
-     '<div class="row"><span class="t">11:45 PM</span><span>Furnace roaring way too hot. Can\'t leave the controls to check.</span></div>'+
-     '<div class="row"><span class="t">12:01 AM</span><span>Lockdown alarm. Rudolph never left my side.</span></div>'+
-     '<div class="sig">The Engineer</div></div>',
-  4:'<div class="doc"><h4>Electrical Box</h4><div class="dsub">Maintenance Log</div>'+
-     '<table><tr><th>Time</th><th>Inspection</th><th>OK?</th></tr>'+
-     '<tr><td>10:00 PM</td><td>All fuses good.</td><td>✓</td></tr>'+
-     '<tr><td>11:00 PM</td><td>Dry, clean, working perfectly.</td><td>✓</td></tr>'+
-     '<tr><td>12:00 AM</td><td>(not done)</td><td></td></tr></table>'+
-     '<div class="dsub" style="margin-top:10px">Inspector: The Conductor</div></div>',
-  8:'<div class="doc"><h4>Polar Express</h4><div class="dsub">Dining Car · Hot cocoa service · 11:15 PM</div>'+
-     '<div class="name">Hero Boy</div><div class="sub">Hot cocoa 11:16 / Refill 11:41 / Refill 11:58</div>'+
-     '<div class="name">The Hippo</div><div class="sub">Snack platter 11:18 / Snack platter 11:37 / Snack platter 11:52</div>'+
-     '<div class="name">Little Drummer Boy</div><div class="sub">Drummed all through service / Tip: 1 cookie</div>'+
-     '<div class="name">Buddy</div><div class="sub">Hot cocoa, EXTRA maple syrup 11:16 / Left 11:20 "to see the snow" / Back 11:50</div>'+
-     '<div class="name">Scrooge</div><div class="sub">Complaint 11:35: cocoa too pricey / Complaint 11:45: cocoa too hot / Complaint 11:55: lights too dim</div>'+
-     '<div class="name">Frosty</div><div class="sub">No cocoa (melting risk) / Left 11:30 to check the lights</div>'+
-     '<div class="dsub" style="margin-top:12px">Served by the Head Waiter · Thank you for riding</div></div>',
-  10:'<div class="doc"><h4>Toy Car Inventory</h4><div class="dsub">Christmas Eve</div>'+
-     '<table><tr><th>Time</th><th>Count</th><th>Checked by</th></tr>'+
-     '<tr><td>11:30 PM</td><td>All presents present</td><td>N. CRACKER</td></tr>'+
-     '<tr><td>11:40 PM</td><td>All presents present</td><td>N. CRACKER</td></tr>'+
-     '<tr><td>11:50 PM</td><td>All presents present</td><td>N. CRACKER</td></tr>'+
-     '<tr><td>12:00 AM</td><td>All presents present</td><td>N. CRACKER</td></tr></table>'+
-     '<div class="dsub" style="margin-top:10px">Every signature is extremely stiff.</div></div>',
-  11:'<div class="doc"><h4>Sleeper Car</h4><div class="dsub">Porter\'s note</div>'+
-     '<p style="font-family:inherit;font-size:14px;line-height:1.6">11:40 PM. Caught the Grinch stuffing ornaments from the Sleeper Car tree into a pillowcase. Made him put all 14 back. He sulked in Bunk 3 until the lockdown alarm.</p>'+
-     '<div class="sig">The Porter</div></div>',
-  12:'<div class="doc letter"><h4>From the desk of Santa Claus</h4><div class="dsub">North Pole</div>'+
-     '<p style="font-family:inherit;font-size:14px;line-height:1.7">To every passenger aboard the Polar Express,</p>'+
-     '<p style="font-family:inherit;font-size:14px;line-height:1.7">Tonight, when your train pulls in, I will choose one of you to become my brand-new Special Helper.</p>'+
-     '<p style="font-family:inherit;font-size:14px;line-height:1.7">See you on the platform!</p>'+
-     '<div class="sig" style="font-size:26px">S. C.</div>'+
-     '<div class="crayon">NO!! That\'s MY job!!</div><div class="seal">SC</div></div>',
-  13:'<div class="doc"><h4>Buddy\'s Christmas Eve list</h4>'+
-     '<ul class="todo"><li class="done">Extra syrup in my cocoa</li>'+
-     '<li class="done">Syrup in the electric box, lights out, train stops!</li>'+
-     '<li>Nobody meets Santa</li>'+
-     '<li>Stay Santa\'s #1 helper FOREVER</li></ul></div>',
-  14:'<div class="doc sign"><h4>Platform Closed</h4><p>By order of the Conductor</p>'+
-     '<p style="margin-top:8px">The full notice is printed in The Edge, at the bottom of the Politics page.</p></div>'
-};
-var EXHIBITS = {
-  1:{n:1,kind:"Document",title:"Engineer's Log",place:"Engine cab",caption:'Kept in the Engine cab.',type:"doc"},
-  2:{n:2,kind:"Photo",title:"The Crime Scene",place:"Coal Room floor",img:"img/ex2-crime-scene.webp",
-     caption:"All that's left of Frosty: a puddle, his hat, his scarf, a carrot, and two lumps of coal.",
-     alt:"Crime scene photo: a puddle on the Coal Room floor. In it sit a black top hat, a striped scarf, a carrot and two lumps of coal."},
-  3:{n:3,kind:"Photo",title:"The Electrical Box",place:"Coal Room",img:"img/ex3-electrical-box.webp",
-     caption:"Something thick, sticky, and sweet is oozing out of the fuse panel, and the fuses are fizzling. It smells like pancakes.",
-     alt:"Photo of the electrical box with its door open. Thick amber syrup drips out of the fuse panel and pools on the floor, and the fuses are sparking."},
-  4:{n:4,kind:"Document",title:"Maintenance Log",place:"Coal Room wall",caption:"Clipped to the wall beside the electrical box.",type:"doc"},
-  5:{n:5,kind:"Photo",title:"Heat Gauge",place:"Coal Room wall",img:"img/ex5-heat-gauge.webp",
-     caption:"Mounted on the Coal Room wall. The needle is jammed past DANGER, and the gauge's tag says it hit its highest reading at 11:45 PM.",
-     alt:"Photo of the Coal Room heat gauge. The needle is pinned past the red DANGER zone, and a tag hanging from it reads Max reading 11:45 PM."},
-  6:{n:6,kind:"Photo",title:"The Coal Room Door",place:"Hallway",img:"img/ex6-coal-door.webp",
-     caption:"The only lock is a sliding bolt on the hallway side. You can lock someone in, but you can't lock yourself in. Scrooge says it was bolted shut when he got there at midnight.",
-     alt:"Photo of the Coal Room door, taken from the hallway. A sliding bolt is mounted on the hallway side of the door. Its round window is fogged with steam and glowing orange from the heat inside."},
-  7:{n:7,kind:"Photo",title:"The Coal Shovel",place:"Hallway",img:"img/ex7-coal-shovel.webp",
-     caption:"Found in the hallway beside the furnace's coal hatch. Most of the coal is gone, and the handle is covered in small, sticky, sweet-smelling handprints.",
-     alt:"Photo of the hallway outside the Coal Room. A coal shovel leans beside the glowing furnace coal hatch, next to a nearly empty coal bin. Small, sticky amber handprints cover the wooden handle."},
-  8:{n:8,kind:"Document",title:"Dining Car Tab",place:"Dining Car",caption:"The Head Waiter's record of cocoa service.",type:"doc"},
-  9:{n:9,kind:"Photo",title:"Scrooge's Gloves",place:"Dining Car",img:"img/ex9-gloves.webp",
-     caption:"Bright white and spotless, with no coal dust and no syrup. Scrooge never takes them off. (Warm hands are cheaper than heat.)",
-     alt:"Photo of Scrooge's white gloves laid on the red Dining Car tablecloth. They are spotless."},
-  10:{n:10,kind:"Document",title:"Toy Car Inventory",place:"Toy Car",caption:"The Nutcracker signs this sheet every ten minutes.",type:"doc"},
-  11:{n:11,kind:"Document",title:"Porter's Note",place:"Sleeper Car",caption:"Pinned up by the Sleeper Car bunks.",type:"doc"},
-  12:{n:12,kind:"Document",title:"Santa's Letter",place:"Luggage Car",caption:"Crumpled and sticky. Found at the bottom of Buddy's bag.",type:"doc"},
-  13:{n:13,kind:"Document",title:"Buddy's To-Do List",place:"Luggage Car",caption:"Folded up inside Santa's letter.",type:"doc"},
-  14:{n:14,kind:"Sign",title:"Caboose Platform Door",place:"Caboose",caption:"The door out to the platform is frozen solid.",type:"doc"}
-};
-var CARS = [
-  {id:"engine", n:1, name:"Engine", desc:"The front of the train, where the Engineer drives. Rudolph says he spent the whole night up here.", ex:[1]},
-  {id:"coalroom", n:2, name:"Coal Room", crime:true, desc:"The crime scene. The furnace and the train's electrical box are inside. The hallway outside has the furnace's coal hatch.", ex:[2,3,4,5,6,7]},
-  {id:"dining", n:3, name:"Dining Car", desc:"Hot cocoa service happened here. Most passengers say they never left.", ex:[8,9]},
-  {id:"toy", n:4, name:"Toy Car", desc:"Santa's presents ride here, guarded by the Nutcracker.", ex:[10]},
-  {id:"sleeper", n:5, name:"Sleeper Car", desc:"Bunks for the long ride north. The Grinch says he sulked back here.", ex:[11]},
-  {id:"luggage", n:6, name:"Luggage Car", locked:true, desc:"Every passenger's bags ride here. The Conductor won't open anyone's luggage without a good reason.",
-     lockedNote:"The Conductor will open the Luggage Car once you've caught the liar in Flag 4.",
-     openNote:"The elves searched Buddy's bag. This is what they found.", ex:[12,13]},
-  {id:"caboose", n:7, name:"Caboose", desc:"The last car. Its back door opens onto the caboose platform.", ex:[14]}
-];
+
 var FLAGS = [
-  { n:1, label:"Blackout", title:"The Blackout", type:"choice",
+  { n:1, title:"The Blackout", type:"choice",
     q:"What made the lights flicker during cocoa service?",
     choices:[
       {k:"A", t:"The blizzard knocked out the power.", fb:"The Engineer's log says the engine ran fine all night. The storm never cut the power."},
@@ -574,37 +353,39 @@ var FLAGS = [
       {k:"C", t:"Someone poured maple syrup into the electrical box.", correct:true},
       {k:"D", t:"The Grinch unplugged the lights to ruin Christmas.", fb:"Nothing was unplugged. Take a closer look at the electrical box."}
     ],
-    clue1:{t:"Storms make an easy excuse. Go look at the electrical box yourself. It's in the Coal Room.", links:[{t:"Search the Coal Room", go:["car","coalroom"]}]},
-    clue2:{t:"Compare the Maintenance Log, which says the box was working perfectly at 11:00 PM, with the photo of the box. What's oozing out of it?", links:[{t:"Exhibit 3 · Electrical Box", go:["ex",3]},{t:"Exhibit 4 · Maintenance Log", go:["ex",4]}]},
+    clue1:"Storms make an easy excuse. Look again at the electrical box on your page — Exhibit 3.",
+    clue2:"That box was logged dry, clean and working perfectly at 11:00 PM. Half an hour later it's oozing something thick and sweet that smells like pancakes. What gets poured on pancakes?",
     answer:"Someone poured maple syrup into the electrical box.",
-    exp:"At 11:00 PM the Conductor logged the box as dry, clean, and working perfectly. Half an hour later it was dripping with something thick, sweet, and sticky: maple syrup. The syrup shorted the fuses and made the lights flicker. The storm had nothing to do with it. This was sabotage, and it lured Frosty, the one passenger who couldn't drink cocoa, straight to the Coal Room." },
-  { n:2, label:"Coal Room", title:"The Coal Room", type:"choice",
+    exp:"The box was fine at 11:00 PM, then dripping with maple syrup half an hour later. The syrup shorted the fuses and made the lights flicker. The storm had nothing to do with it — this was sabotage, and it lured Frosty, the one passenger who couldn't drink cocoa, straight to the Coal Room." },
+
+  { n:2, title:"The Coal Room", type:"choice",
     q:"How was Frosty actually killed?",
     choices:[
       {k:"A", t:"He drank hot cocoa by mistake.", fb:"The Dining Car tab says Frosty never touched a drop."},
       {k:"B", t:"He was locked in the Coal Room while someone overloaded the furnace.", correct:true},
-      {k:"C", t:"He slipped and fell into the furnace.", fb:"Then his hat, scarf, and carrot would be gone too. They're sitting right there in the puddle."},
+      {k:"C", t:"He slipped and fell into the furnace.", fb:"Then his hat, scarf and carrot would be gone too. They're sitting right there in the puddle."},
       {k:"D", t:"He stood too close to Rudolph's nose.", fb:"The Engineer says Rudolph was up front in the Engine all night."}
     ],
-    clue1:{t:"Snowmen don't melt by accident on a freezing night. Look at how the Coal Room was closed up, and how hot it got inside.", links:[{t:"Search the Coal Room", go:["car","coalroom"]}]},
-    clue2:{t:"Check which side of the door the bolt is on. Then read the heat gauge and the Engineer's 11:40 PM entry.", links:[{t:"Exhibit 6 · Coal Room Door", go:["ex",6]},{t:"Exhibit 5 · Heat Gauge", go:["ex",5]},{t:"Exhibit 1 · Engineer's Log", go:["ex",1]}]},
+    clue1:"Snowmen don't melt by accident on a freezing night. Look at how the Coal Room was shut and how hot it got — Exhibits 5, 6 and 7 on your page.",
+    clue2:"The door only bolts from the hallway side, so you can lock someone IN but never yourself. The Engineer heard the furnace shoveled red-hot at 11:40, and the gauge jammed past DANGER at 11:45.",
     answer:"He was locked in the Coal Room while someone overloaded the furnace.",
-    exp:"The Coal Room only locks with a sliding bolt on the hallway side, so you can lock someone in but never yourself. At 11:40 PM the Engineer heard someone shoveling coal into the furnace like crazy, and it wasn't him or Rudolph. The shovel turned up beside the furnace's coal hatch in the hallway, and by 11:45 PM the heat gauge was jammed past DANGER. Frosty was bolted inside while the killer turned the room into an oven." },
-  { n:3, label:"Scrooge", title:"The Grump", type:"choice",
-    q:"Everyone suspects Scrooge. He hates Christmas, and he's the one who found the body. Why can't he be the killer?",
+    exp:"The Coal Room bolts only from the hallway side — you can lock someone in but never yourself. Someone shoveled the furnace red-hot at 11:40 (the Engineer heard it, and it wasn't him or Rudolph), the shovel turned up in the hallway, and by 11:45 the gauge was past DANGER. Frosty was bolted inside while the killer turned the room into an oven." },
+
+  { n:3, title:"The Grump", type:"choice",
+    q:"Everyone suspects Scrooge — he hates Christmas and he found the body. Why can't he be the killer?",
     choices:[
       {k:"A", t:"He was in the Dining Car complaining the whole time.", correct:true},
       {k:"B", t:"He was asleep in the Sleeper Car.", fb:"The porter only mentions one grump in the Sleeper Car, and it wasn't Scrooge."},
       {k:"C", t:"He was up front helping the Engineer.", fb:"The Engineer's log only mentions Rudolph."},
       {k:"D", t:"He would never waste that much free coal.", fb:"True, but being cheap isn't an alibi."}
     ],
-    clue1:{t:"To clear a suspect, prove where they were while the crime happened, between 11:30 PM and midnight.", links:[{t:"Read Scrooge's alibi", go:["sus","scrooge"]}]},
-    clue2:{t:"Check the times of Scrooge's complaints on the Dining Car Tab. Then look at his gloves.", links:[{t:"Exhibit 8 · Dining Car Tab", go:["ex",8]},{t:"Exhibit 9 · Scrooge's Gloves", go:["ex",9]}]},
+    clue1:"To clear a suspect, pin down where they were from 11:30 to midnight. Re-read Scrooge's sworn statement on your page.",
+    clue2:"The waiter's tab has Scrooge complaining in the Dining Car at 11:35, 11:45 and 11:55 — right through the murder. And his white gloves are spotless: no coal dust, no syrup.",
     answer:"He was in the Dining Car complaining the whole time.",
-    exp:"Scrooge filed complaints in the Dining Car at 11:35, 11:45, and 11:55 PM, right through the time the Coal Room was being turned into an oven. His white gloves are spotless, with no coal dust and no syrup. He's rude, cheap, and grumpy, but he isn't a killer. He only went to the Coal Room at midnight because the lights were still flickering." },
-  { n:4, label:"The Lie", title:"The Lie", type:"suspect",
+    exp:"Scrooge filed complaints at 11:35, 11:45 and 11:55 PM, right through the window the Coal Room was being cooked. His white gloves are spotless — no coal, no syrup. He's rude, cheap and grumpy, but he isn't a killer. He only went to the Coal Room at midnight because the lights were still flickering." },
+
+  { n:4, title:"The Lie", type:"suspect", correctId:"buddy",
     q:"One of the eight sworn alibis is a lie. Whose is it?",
-    correctId:"buddy",
     wrong:{
       rudolph:"The Engineer says Rudolph never left his side.",
       drummer:"The Dining Car tab says he drummed all through cocoa service.",
@@ -612,14 +393,14 @@ var FLAGS = [
       scrooge:"You already cleared Scrooge in Flag 3.",
       hippo:"Three snack platters say he never left the Dining Car.",
       nutcracker:"He signed the Toy Car inventory every ten minutes.",
-      grinch:"The porter caught the Grinch in the Sleeper Car at 11:40. He's guilty of stealing ornaments, not murder."
+      grinch:"The porter caught the Grinch in the Sleeper Car at 11:40 — guilty of stealing ornaments, not murder."
     },
-    clue1:{t:"One suspect swears they were somewhere nobody could have been tonight. Check the whole newspaper, not just the game page.", links:[{t:"Open the case file", go:["inv","casefile"]}]},
-    clue2:{t:"The notice at the bottom of the Politics page says the caboose platform was sealed at 11:00 PM. Whose alibi puts them out there?", links:[{t:"The Politics page notice", go:["inv","casefile","politics"]},{t:"Read the alibis", go:["inv","suspects"]}]},
+    clue1:"One suspect swears they were somewhere nobody could be tonight. Check the whole newspaper, not just page 11.",
+    clue2:"The notice on the Politics page says the caboose platform was sealed at 11:00 PM because of the ice. One alibi puts someone out there anyway.",
     answer:"Buddy the Elf.",
-    exp:"Buddy swears he spent cocoa service out on the caboose platform watching the snow. But the Conductor sealed that platform at 11:00 PM because of the ice, so nobody could step outside. The Dining Car tab shows Buddy was gone from 11:20 to 11:50, he ordered his cocoa with extra maple syrup, and the coal shovel is covered in small, sticky handprints. Buddy the Elf is lying.",
-    after:"New evidence. The elves searched Buddy's bag. Two new exhibits are waiting in the Luggage Car." },
-  { n:5, label:"Motive", title:"The Motive", type:"choice",
+    exp:"Buddy swears he spent cocoa service out on the caboose platform. But the Conductor sealed that platform at 11:00 PM (Politics page), so nobody could step outside. The tab shows Buddy gone from 11:20 to 11:50, his cocoa ordered with extra maple syrup, and the shovel covered in small sticky handprints. Buddy the Elf is lying." },
+
+  { n:5, title:"The Motive", type:"choice",
     q:"Why would Santa's biggest fan stop a train full of people from reaching Santa?",
     choices:[
       {k:"A", t:"He wanted Frosty's magic hat.", fb:"He left the hat behind in the puddle."},
@@ -627,24 +408,20 @@ var FLAGS = [
       {k:"C", t:"The Dining Car ran out of maple syrup.", fb:"There was plenty of syrup. Most of it ended up in the electrical box."},
       {k:"D", t:"He was secretly working for the Grinch.", fb:"The Grinch works alone. He told us. Loudly."}
     ],
-    clue1:{t:"Think about what was waiting at the end of the line, and who might lose something once the train got there.", links:[{t:"Search the Luggage Car", go:["car","luggage"]}]},
-    clue2:{t:"Read Santa's letter, then Buddy's to-do list. Both were in his bag.", links:[{t:"Exhibit 12 · Santa's Letter", go:["ex",12]},{t:"Exhibit 13 · Buddy's To-Do List", go:["ex",13]}]},
+    clue1:"Now that Buddy's caught, think about what was waiting at the end of the line, and who had something to lose once the train arrived.",
+    clue2:"The elves searched Buddy's bag: a letter from Santa promising to pick a brand-new Special Helper tonight, and Buddy's own to-do list — “syrup in the electric box → train stops,” “stay Santa's #1 helper FOREVER.”",
     answer:"He was afraid a passenger would replace him as Santa's Special Helper.",
-    exp:"Santa's letter promised that tonight he would choose one passenger to be his brand-new Special Helper. Buddy couldn't stand the thought of being replaced. His plan was to gum up the electrical box with syrup so the train would stall in the storm and never reach Santa. Then Frosty walked in and caught him, so Buddy bolted the door behind him and shoveled the furnace full of coal to keep his secret." }
+    exp:"Santa's letter promised to choose one passenger tonight as his brand-new Special Helper. Buddy couldn't stand being replaced. He gummed up the electrical box with syrup so the train would stall and never reach Santa — then Frosty caught him, so Buddy bolted the door and shoveled the furnace full of coal to keep his secret." }
 ];
+
 var RULES = [
-  "Search the train, read every sworn alibi, and check your copy of The Edge.",
+  "Keep your printed copy of The Edge beside you — the eight statements and all the evidence are on it.",
   "Capture 5 flags to name the killer. Each flag is one question.",
   "Wrong answers add coal to the engine. The Express speeds up and you lose 15 to 30 seconds.",
-  "Stuck? Pull a clue. Clue 1 is broad and clue 2 is specific. Miss again after both clues and the flag is forfeited, but you'll see the answer.",
+  "Stuck? Pull a clue. Clue 1 is broad, clue 2 is specific — each one costs a star.",
   "Solve all 5 before the train reaches the North Pole, or the killer walks free."
 ];
-var TIMELINE = [
-  ["11:15 PM","Hot cocoa service begins in the Dining Car."],
-  ["11:30 PM","The lights flicker. Frosty leaves to check the electrical box in the Coal Room."],
-  ["12:00 AM","Scrooge goes to see what's taking so long and finds Frosty melted."],
-  ["12:01 AM","The ice storm locks the train down until it reaches the North Pole."]
-];
+
 var REAL_TIMELINE = [
   ["11:00 PM","The Conductor seals the caboose platform because of ice, and logs the electrical box as working perfectly."],
   ["11:15 PM","Hot cocoa service begins. Buddy orders his with extra maple syrup."],
@@ -658,6 +435,7 @@ var REAL_TIMELINE = [
   ["12:00 AM","Scrooge goes to fix the lights himself, slides back the bolt, and finds the puddle."],
   ["12:01 AM","The ice storm locks the train down."]
 ];
+
 var RANKS = [
   {min:15, name:"Chief Inspector of the North Pole", sub:"A perfect case. No clues, no wrong turns."},
   {min:12, name:"Head Conductor", sub:"Sharp eyes and steady nerves."},
@@ -666,46 +444,35 @@ var RANKS = [
   {min:0,  name:"Still Asleep in the Sleeper Car", sub:"Every detective has an off night. Ride again."}
 ];
 
+/* ===== STATE ===== */
 var TOTAL = 600;
+var LB_KEY = "edge_lb_polar-express";
 var S = null;
 function newState(){
-  return {
-    started:false, remaining:TOTAL, timer:null, over:false, won:false,
-    cur:0, luggage:false, invTab:"train", navView:"flag",
-    openCars:{}, marks:{},
-    flags:FLAGS.map(function(){ return {status:"open", clues:0, wrong:{}, stars:3}; })
-  };
+  return { remaining:TOTAL, timer:null, over:false, won:false, cur:0,
+    flags:FLAGS.map(function(){ return {status:"open", clues:0, stars:3, wrong:{}}; }) };
 }
+
+/* ===== helpers ===== */
 function $(s,r){return (r||document).querySelector(s);}
 function $all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
 function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
-function suspectById(id){for(var i=0;i<SUSPECTS.length;i++)if(SUSPECTS[i].id===id)return SUSPECTS[i];return null;}
 function mmss(s){var m=Math.floor(s/60),x=s%60;return m+":"+(x<10?"0":"")+x;}
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,"");}
 var _lock=0;
 function guard(){var n=Date.now(); if(n-_lock<500) return true; _lock=n; return false;}
-function showScreen(id){
-  $all(".screen").forEach(function(s){s.classList.toggle("active", s.id===id);});
+
+function showCaseScreen(id){
+  $all("#view-case > .screen").forEach(function(s){ s.classList.toggle("active", s.id===id); });
   window.scrollTo(0,0);
-  $("#bottomnav").style.display = (id==="play") ? "" : "none";
 }
 
-(function(){
-  var host=$("#snow"), n=34, h="";
-  for(var i=0;i<n;i++){
-    var l=Math.random()*100, d=5+Math.random()*9, dl=Math.random()*8, sz=2+Math.random()*4;
-    h+='<b style="left:'+l.toFixed(1)+'%;width:'+sz.toFixed(1)+'px;height:'+sz.toFixed(1)+'px;animation-duration:'+d.toFixed(1)+'s;animation-delay:'+dl.toFixed(1)+'s"></b>';
-  }
-  host.innerHTML=h;
-})();
-(function(){
-  try{
-    var best=JSON.parse(localStorage.getItem("pe_best")||"null");
-    if(best&&best.stars!=null){
-      $("#bestline").textContent = "Your best: "+best.stars+"/15 stars, "+best.rank+(best.won&&best.spare?" ("+best.spare+" to spare)":"");
-    }
-  }catch(e){}
-})();
+/* snow */
+(function(){var h="";for(var i=0;i<30;i++){var l=Math.random()*100,d=5+Math.random()*9,dl=Math.random()*8,sz=2+Math.random()*4;
+  h+='<b style="left:'+l.toFixed(1)+'%;width:'+sz.toFixed(1)+'px;height:'+sz.toFixed(1)+'px;animation-duration:'+d.toFixed(1)+'s;animation-delay:'+dl.toFixed(1)+'s"></b>';}
+  $("#snow").innerHTML=h;})();
 
+/* ===== START → BRIEF ===== */
 $("#ticketBtn").addEventListener("click", function(){
   if(guard()) return;
   this.classList.add("punched"); $("#ticketHint").textContent="Boarding…";
@@ -713,498 +480,251 @@ $("#ticketBtn").addEventListener("click", function(){
 });
 function toBrief(){
   S = newState();
+  $("#start").classList.remove("active");
+  $("#gamewrap").classList.remove("hidden");
+  $("#caseStamp").textContent="Open · Unsolved"; $("#caseStamp").classList.remove("closed");
   $("#noticeCard").innerHTML =
     '<div class="nhead">The Polar Express · Christmas Eve · 12:01 AM</div>'+
-    '<h3>Official Notice</h3>'+
-    '<div class="issued">Issued by the Conductor</div>'+
+    '<h3>Official Notice</h3><div class="issued">Issued by the Conductor</div>'+
     '<p>Tonight\'s passengers boarded the Polar Express to meet Santa, face to face, at the North Pole.</p>'+
-    '<p>At 11:15 PM, hot cocoa service began in the Dining Car. Fifteen minutes later, right in the middle of service, the lights began to flicker. Frosty the Snowman can\'t drink hot cocoa without melting, so he offered to go check the electrical box in the Coal Room.</p>'+
+    '<p>At 11:15 PM, hot cocoa service began in the Dining Car. Fifteen minutes later the lights began to flicker. Frosty the Snowman can\'t drink hot cocoa without melting, so he offered to go check the electrical box in the Coal Room.</p>'+
     '<p class="nevercame">He never came back.</p>'+
     '<p>At midnight, Ebenezer Scrooge went to see what was taking so long. He came back pale as a ghost. Frosty had melted into a puddle on the Coal Room floor.</p>'+
-    '<p>At 12:01 AM, the ice storm set off a full lockdown. Every door and window is sealed until we reach the North Pole. Nobody gets on, and nobody gets off.</p>'+
+    '<p>At 12:01 AM, the ice storm set off a full lockdown. Every door and window is sealed until we reach the North Pole.</p>'+
     '<div class="killer">The killer is still on this train.</div>'+
     '<div class="stampwrap"><span class="stamp">Lockdown 12:01 AM</span></div>'+
     '<div class="sig">The Conductor</div>';
   $("#rulesList").innerHTML = RULES.map(function(r){return "<li>"+esc(r)+"</li>";}).join("");
-  showScreen("brief");
+  showTab("case"); showCaseScreen("brief");
 }
+
 $("#startClockBtn").addEventListener("click", function(){ if(guard()) return; startPlay(); });
 
+/* ===== TABS ===== */
+function showTab(which){
+  var isCase = which==="case";
+  $("#tab-case").setAttribute("aria-selected", isCase?"true":"false");
+  $("#tab-board").setAttribute("aria-selected", isCase?"false":"true");
+  $("#view-case").classList.toggle("hidden", !isCase);
+  $("#view-board").classList.toggle("hidden", isCase);
+  if(!isCase) renderBoard();
+}
+$("#tab-case").addEventListener("click", function(){ if(guard())return; showTab("case"); });
+$("#tab-board").addEventListener("click", function(){ if(guard())return; showTab("board"); });
+
+/* ===== PLAY ===== */
 function startPlay(){
-  S.started=true; S.remaining=TOTAL;
-  showScreen("play");
-  renderFlagTabs(); renderFlag(); renderInv();
-  updateClock();
-  S.timer = setInterval(tick, 1000);
+  S.remaining=TOTAL;
+  showCaseScreen("play");
+  renderFlag(); updateClock();
+  S.timer=setInterval(tick,1000);
 }
-function tick(){
-  if(S.over) return;
-  S.remaining--;
-  updateClock();
-  if(S.remaining<=0){ S.remaining=0; updateClock(); endGame(false); }
-}
+function tick(){ if(S.over)return; S.remaining--; updateClock(); if(S.remaining<=0){S.remaining=0;updateClock();endGame(false);} }
 function updateClock(){
-  $("#clockTime").textContent = mmss(S.remaining);
-  var pct = (1 - S.remaining/TOTAL)*100;
-  $("#train").style.left = Math.max(0,Math.min(100,pct)).toFixed(1)+"%";
+  $("#clockTime").textContent=mmss(S.remaining);
+  var pct=(1-S.remaining/TOTAL)*100;
+  $("#train").style.left=Math.max(0,Math.min(100,pct)).toFixed(1)+"%";
   $("#clockbar").classList.toggle("urgent", S.remaining<=60);
 }
 function penalize(){
-  var pen = 15 + Math.floor(Math.random()*16);
-  S.remaining = Math.max(0, S.remaining - pen);
-  updateClock();
+  var pen=15+Math.floor(Math.random()*16);
+  S.remaining=Math.max(0,S.remaining-pen); updateClock();
   var tr=$("#train"); tr.classList.remove("lurch"); void tr.offsetWidth; tr.classList.add("lurch");
   var fc=$("#flashcoal"); fc.classList.remove("go"); void fc.offsetWidth; fc.classList.add("go");
   if(S.remaining<=0){ updateClock(); endGame(false); }
   return pen;
 }
-function renderFlagTabs(){
-  var h="", mr=maxReachable();
-  for(var i=0;i<FLAGS.length;i++){
-    var f=FLAGS[i], st=S.flags[i], cls="flagtab";
-    if(i===S.cur) cls+=" cur";
-    if(st.status==="captured") cls+=" done";
-    else if(st.status==="forfeit") cls+=" forfeit";
-    else if(i>mr) cls+=" locked";
-    var ck = st.status==="captured" ? "✓" : (st.status==="forfeit" ? "✕" : "");
-    h+='<button class="'+cls+'" data-flag="'+i+'"><span class="n">'+f.n+'</span>'+esc(f.label)+'<span class="ck">'+ck+'</span></button>';
-  }
-  $("#flagtabs").innerHTML=h;
-  $all("#flagtabs .flagtab").forEach(function(b){
-    b.addEventListener("click", function(){
-      if(guard()) return;
-      var i=+this.getAttribute("data-flag");
-      if(i>maxReachable()) { toast("Finish the current flag first."); return; }
-      S.cur=i; setView("flag"); renderFlagTabs(); renderFlag();
-    });
-  });
-}
-function maxReachable(){
-  for(var i=0;i<FLAGS.length;i++){ if(S.flags[i].status==="open") return i; }
-  return FLAGS.length-1;
-}
+
 function renderFlag(){
   var i=S.cur, f=FLAGS[i], st=S.flags[i];
-  var resolved = st.status!=="open";
-  var h='<div class="qtag"><span class="fnum">Flag '+f.n+'</span><span class="ftitle">'+esc(f.title)+'</span>'+
-        '<span class="stars">'+starHTML(st.stars)+'</span></div>'+
-        '<div class="qtext">'+esc(f.q)+'</div>';
+  var resolved=st.status!=="open";
+  var h='<div class="qmeta"><span class="fnum">Flag '+f.n+'</span><span class="ftitle">'+esc(f.title)+'</span><span class="stars">'+starHTML(st.stars)+'</span></div>';
+  h+='<div class="progress"><div class="fill" style="width:'+((i/FLAGS.length)*100)+'%"></div></div>';
+  h+='<div class="qtext">'+esc(f.q)+'</div>';
   h+='<div class="choices">';
-  if(f.type==="choice"){
-    f.choices.forEach(function(c){ h+=choiceBtn(c.k, c.t, c.k, c.correct, ""); });
-  } else {
-    SUSPECTS.forEach(function(s){
-      var mk = S.marks[s.id];
-      var extra = mk==="cleared"?" sus-cleared":(mk==="suspicious"?" sus-suspicious":"");
-      h+=choiceBtn(s.initials, s.name, s.id, s.id===f.correctId, extra);
-    });
-  }
+  if(f.type==="choice"){ f.choices.forEach(function(c){ h+=cbtn(c.k,c.t,c.k,c.correct); }); }
+  else { SUSPECTS.forEach(function(s){ h+=cbtn(s.initials,s.name,s.id,s.id===f.correctId); }); }
   h+='</div>';
   h+='<div class="fb coal" id="fbCoal"></div><div class="fb bad" id="fbMsg"></div>';
-  if(!resolved){ h+='<div class="cluebox" id="cluebox"></div>'; }
-  if(resolved){ h+=answerHTML(f, st); }
-  $("#qcard").innerHTML=h;
-  $all("#qcard .choice").forEach(function(b){
-    b.addEventListener("click", function(){ onChoice(this.getAttribute("data-val")); });
-  });
-  applyChoiceStates();
-  if(!resolved) renderClues();
-  wireAnswerButtons(f, st, resolved);
+  if(!resolved) h+='<div class="leads" id="leads"></div>';
+  else h+=answerHTML(f,st);
+  $("#qslot").innerHTML=h;
+  var file=$("#qfile"); file.classList.remove("swap"); void file.offsetWidth; file.classList.add("swap");
+  $all("#qslot .choice").forEach(function(b){ b.addEventListener("click", function(){ onChoice(this.getAttribute("data-val")); }); });
+  applyStates();
+  if(!resolved) renderLeads(); else wireAnswer(f);
 }
-function choiceBtn(key, text, dataVal, isCorrect, extra){
-  return '<button class="choice'+(extra||"")+'" data-val="'+esc(dataVal)+'" data-correct="'+(isCorrect?1:0)+'">'+
-    '<span class="key">'+esc(key)+'</span><span>'+esc(text)+'</span></button>';
+function cbtn(key,text,val,correct){
+  return '<button class="choice" data-val="'+esc(val)+'" data-correct="'+(correct?1:0)+'"><span class="key">'+esc(key)+'</span><span>'+esc(text)+'</span></button>';
 }
-function applyChoiceStates(){
-  var i=S.cur, st=S.flags[i];
-  $all("#qcard .choice").forEach(function(b){
+function applyStates(){
+  var st=S.flags[S.cur];
+  $all("#qslot .choice").forEach(function(b){
     var v=b.getAttribute("data-val");
     if(st.wrong[v]){ b.classList.add("wrong"); b.disabled=true; }
-    if(st.status!=="open"){
-      b.disabled=true;
-      if(b.getAttribute("data-correct")==="1") b.classList.add("correct");
-    }
+    if(st.status!=="open"){ b.disabled=true; if(b.getAttribute("data-correct")==="1") b.classList.add("correct"); }
   });
 }
-function starHTML(stars){
-  var s="";
-  for(var i=0;i<3;i++){ s += (i<stars) ? "★" : '<span class="off">★</span>'; }
-  return s;
-}
+function starHTML(n){ var s=""; for(var i=0;i<3;i++){ s+= i<n?"★":'<span class="off">★</span>'; } return s; }
+
 function onChoice(val){
   var i=S.cur, f=FLAGS[i], st=S.flags[i];
-  if(st.status!=="open") return;
-  if(st.wrong[val]) return;
-  var correct = (f.type==="choice")
-    ? !!(f.choices.filter(function(c){return c.k===val;})[0]||{}).correct
-    : (val===f.correctId);
-  if(correct){
-    st.status="captured";
-    st.stars = Math.max(0, 3 - st.clues);
-    finishFlag(f,st,true);
-    return;
-  }
+  if(st.status!=="open"||st.wrong[val]) return;
+  var correct=(f.type==="choice")?!!(f.choices.filter(function(c){return c.k===val;})[0]||{}).correct:(val===f.correctId);
+  if(correct){ st.status="captured"; st.stars=Math.max(0,3-st.clues); finishFlag(f,st,true); return; }
   st.wrong[val]=true;
-  var pen = penalize();
-  var fbCoal=$("#fbCoal"); if(fbCoal){ fbCoal.className="fb coal show";
-    fbCoal.textContent="🔥 More coal was added to the steam engine! The Express sped up. You lost "+pen+" seconds."; }
-  var msg = (f.type==="choice")
-    ? (f.choices.filter(function(c){return c.k===val;})[0]||{}).fb
-    : f.wrong[val];
-  var fbMsg=$("#fbMsg"); if(fbMsg){ fbMsg.className="fb bad show"; fbMsg.innerHTML="<b>Not quite.</b> "+esc(msg||""); }
-  var btn=$('#qcard .choice[data-val="'+cssEsc(val)+'"]');
-  if(btn){ btn.classList.add("wrong"); btn.disabled=true; }
+  var pen=penalize();
+  var fc=$("#fbCoal"); if(fc){ fc.className="fb coal show"; fc.textContent="🔥 More coal! The Express sped up. You lost "+pen+" seconds."; }
+  var msg=(f.type==="choice")?(f.choices.filter(function(c){return c.k===val;})[0]||{}).fb:f.wrong[val];
+  var fm=$("#fbMsg"); if(fm){ fm.className="fb bad show"; fm.innerHTML="<b>Not quite.</b> "+esc(msg||""); }
+  var btn=$('#qslot .choice[data-val="'+String(val).replace(/"/g,'\\"')+'"]'); if(btn){ btn.classList.add("wrong"); btn.disabled=true; }
   if(S.over) return;
-  if(st.clues>=2){ forfeitFlag(f,st,"Three misses."); }
-  else { openClue(st.clues+1); }
+  if(st.clues>=2) forfeitFlag(f,st);
+  else openClue(st.clues+1);
 }
-function cssEsc(v){return String(v).replace(/"/g,'\\"');}
-function renderClues(){
-  var box=$("#cluebox"); if(!box) return;
-  var i=S.cur, f=FLAGS[i], st=S.flags[i];
-  var h="";
-  if(st.clues>=1) h+=clueCard(1, f.clue1);
-  if(st.clues>=2) h+=clueCard(2, f.clue2);
-  h+='<div class="clueactions">';
-  if(st.clues<2){ h+='<button class="mini" id="pullClue">💡 Pull clue '+(st.clues+1)+' (−1 ★)</button>'; }
-  if(st.clues>=2){ h+='<button class="mini danger" id="forfeitBtn">Forfeit and see the answer</button>'; }
+
+function renderLeads(){
+  var box=$("#leads"); if(!box) return;
+  var f=FLAGS[S.cur], st=S.flags[S.cur], h="";
+  if(st.clues>=1) h+='<div class="clue"><div class="cl">Clue 1 · broad</div><p>'+esc(f.clue1)+'</p></div>';
+  if(st.clues>=2) h+='<div class="clue"><div class="cl">Clue 2 · specific</div><p>'+esc(f.clue2)+'</p></div>';
+  h+='<div class="leadactions">';
+  if(st.clues<2) h+='<button class="mini" id="pullClue">💡 Pull clue '+(st.clues+1)+' (−1 ★)</button>';
+  if(st.clues>=2) h+='<button class="mini danger" id="forfeitBtn">Forfeit & see the answer</button>';
   h+='</div>';
   box.innerHTML=h;
-  var pc=$("#pullClue");
-  if(pc) pc.addEventListener("click", function(){ if(guard())return; openClue(S.flags[S.cur].clues+1); });
-  var fb=$("#forfeitBtn");
-  if(fb) fb.addEventListener("click", function(){ if(guard())return; forfeitFlag(f,st,"Flag forfeited."); });
-  wireClueLinks();
-}
-function clueCard(num, clue){
-  var links = (clue.links||[]).map(function(l){
-    return '<button class="cluelink" data-go=\''+esc(JSON.stringify(l.go))+'\'>🔎 '+esc(l.t)+'</button>';
-  }).join("");
-  return '<div class="clue"><div class="cl">Clue '+num+(num===1?' · broad':' · specific')+'</div><p>'+esc(clue.t)+'</p><div class="cluelinks">'+links+'</div></div>';
-}
-function wireClueLinks(){
-  $all("#qcard .cluelink").forEach(function(b){
-    b.addEventListener("click", function(){ followLink(JSON.parse(this.getAttribute("data-go"))); });
-  });
+  var pc=$("#pullClue"); if(pc) pc.addEventListener("click", function(){ if(guard())return; openClue(S.flags[S.cur].clues+1); });
+  var fb=$("#forfeitBtn"); if(fb) fb.addEventListener("click", function(){ if(guard())return; forfeitFlag(FLAGS[S.cur],S.flags[S.cur]); });
 }
 function openClue(n){
-  var st=S.flags[S.cur];
-  if(st.clues>=n) { renderClues(); return; }
+  var st=S.flags[S.cur]; if(st.clues>=n){ renderLeads(); return; }
   st.clues=n; st.stars=Math.max(0,3-st.clues);
-  var sd=$("#qcard .stars"); if(sd) sd.innerHTML=starHTML(st.stars);
-  renderClues();
+  var sd=$("#qslot .stars"); if(sd) sd.innerHTML=starHTML(st.stars);
+  renderLeads();
 }
-function finishFlag(f, st, won){
-  if(f.n===4){ S.luggage=true; }
-  renderFlagTabs(); renderFlag(); renderInv();
-  toast(won? "Flag "+f.n+" captured! ★"+st.stars : "Flag "+f.n+" forfeited.");
-}
-function forfeitFlag(f, st, note){
-  st.status="forfeit"; st.stars=0;
-  if(f.n===4){ S.luggage=true; }
-  renderFlagTabs(); renderFlag(); renderInv();
-  var fbMsg=$("#fbMsg"); if(fbMsg){ fbMsg.className="fb bad show"; fbMsg.innerHTML="<b>"+esc(note)+"</b>"; }
-}
-function answerHTML(f, st){
-  var forf = st.status==="forfeit";
-  var h='<div class="answerbox'+(forf?' forf':'')+'">'+
-    '<div class="al">'+(forf?'Forfeited · the answer':'Captured · the answer')+'</div>'+
-    '<div class="ans">'+esc(f.answer)+'</div>'+
-    '<div class="exp">'+esc(f.exp)+'</div></div>';
-  if(f.n===4 && f.after){ h+='<div class="newev">🧳 '+esc(f.after)+'</div>'; }
-  var nextIdx=S.cur+1;
-  if(f.n===4){
-    h+='<div class="clueactions"><button class="mini gold" id="openLuggage">Open the Luggage Car</button>'+
-       '<button class="mini" id="nextFlag">Next: Flag 5 · Motive →</button></div>';
-  } else if(nextIdx<FLAGS.length){
-    h+='<div class="clueactions"><button class="mini gold" id="nextFlag">Next: Flag '+FLAGS[nextIdx].n+' · '+esc(FLAGS[nextIdx].title)+' →</button></div>';
-  } else {
-    h+='<div class="clueactions"><button class="mini gold" id="pullNorth">🏁 Pull into the North Pole</button></div>';
-  }
+function finishFlag(f,st,won){ renderFlag(); toast(won?"Flag "+f.n+" captured! ★"+st.stars:"Flag "+f.n+" forfeited."); }
+function forfeitFlag(f,st){ st.status="forfeit"; st.stars=0; renderFlag(); toast("Flag "+f.n+" forfeited."); }
+
+function answerHTML(f,st){
+  var forf=st.status==="forfeit";
+  var h='<div class="answerbox'+(forf?' forf':'')+'"><div class="al">'+(forf?'Forfeited · the answer':'Captured · the answer')+'</div>'+
+    '<div class="ans">'+esc(f.answer)+'</div><div class="exp">'+esc(f.exp)+'</div></div>';
+  var next=S.cur+1;
+  if(next<FLAGS.length) h+='<div class="leadactions"><button class="mini gold" id="nextFlag">Next: Flag '+FLAGS[next].n+' · '+esc(FLAGS[next].title)+' →</button></div>';
+  else h+='<div class="leadactions"><button class="mini gold" id="pullNorth">🏁 Pull into the North Pole</button></div>';
   return h;
 }
-function wireAnswerButtons(f, st, resolved){
-  if(!resolved) return;
-  var nf=$("#nextFlag");
-  if(nf) nf.addEventListener("click", function(){
-    if(guard()) return;
-    S.cur=Math.min(FLAGS.length-1, S.cur+1);
-    setView("flag"); renderFlagTabs(); renderFlag();
-  });
-  var ol=$("#openLuggage");
-  if(ol) ol.addEventListener("click", function(){
-    if(guard()) return;
-    S.luggage=true; S.invTab="train"; S.openCars["luggage"]=true;
-    setView("train"); renderInv();
-    setTimeout(function(){ openExhibit(12); }, 120);
-  });
-  var pn=$("#pullNorth");
-  if(pn) pn.addEventListener("click", function(){ if(guard()) return; endGame(true); });
+function wireAnswer(f){
+  var nf=$("#nextFlag"); if(nf) nf.addEventListener("click", function(){ if(guard())return; S.cur++; renderFlag(); });
+  var pn=$("#pullNorth"); if(pn) pn.addEventListener("click", function(){ if(guard())return; endGame(true); });
 }
 
-function setView(v){
-  S.navView=v;
-  var showFlag = (v==="flag");
-  $("#flagcol").classList.toggle("show", showFlag);
-  $("#invcol").classList.toggle("show", !showFlag);
-  $("#backToFlag").classList.toggle("show", !showFlag);
-  if(!showFlag){ S.invTab=v; }
-  $all("#bottomnav .bnbtn").forEach(function(b){ b.classList.toggle("cur", b.getAttribute("data-nav")===v); });
-  $all("#invtabs .invtab").forEach(function(b){ b.classList.toggle("cur", b.getAttribute("data-inv")===S.invTab); });
-  renderInv();
-}
-$all("#bottomnav .bnbtn").forEach(function(b){
-  b.addEventListener("click", function(){ if(guard())return; setView(this.getAttribute("data-nav")); });
-});
-$all("#invtabs .invtab").forEach(function(b){
-  b.addEventListener("click", function(){ S.invTab=this.getAttribute("data-inv");
-    $all("#invtabs .invtab").forEach(function(x){x.classList.toggle("cur",x===b);}); renderInv(); });
-});
-$("#backToFlag").addEventListener("click", function(){ if(guard())return; setView("flag"); });
+/* ===== TOAST ===== */
+var _tt=null;
+function toast(m){ var t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(_tt); _tt=setTimeout(function(){t.classList.remove("show");},2200); }
 
-function renderInv(){
-  var tab = S.invTab, host=$("#invpanel");
-  if(tab==="train") host.innerHTML=renderTrain();
-  else if(tab==="suspects") host.innerHTML=renderSuspects();
-  else host.innerHTML=renderCaseFile();
-  var trainTab=$('#invtabs .invtab[data-inv="train"]');
-  if(trainTab){ trainTab.innerHTML = '🚂 Search the train' + (S.luggage? ' <span class="bdg">New</span>':''); }
-  wireInv();
-}
-function renderTrain(){
-  var h='<h3 class="pt">Search the train</h3><div class="pintro">Seven cars, front to back. Tap a car to see its exhibits.</div>';
-  CARS.forEach(function(c){
-    var locked = c.locked && !S.luggage;
-    var open = !!S.openCars[c.id] && !locked;
-    var cls="car"+(c.crime?" crime":"")+(locked?" locked":"")+(open?" open":"");
-    h+='<div class="'+cls+'">';
-    h+='<button class="carhead" data-car="'+c.id+'"'+(locked?' data-locked="1"':'')+'>'+
-       '<span class="cn">'+c.n+'</span><span class="nm">'+esc(c.name)+'</span>';
-    if(c.crime) h+='<span class="meta">Crime scene</span>';
-    else if(locked) h+='<span class="meta">🔒 Locked</span>';
-    else if(c.id==="luggage"&&S.luggage) h+='<span class="meta"><span class="bdg" style="background:var(--green);color:#06210f;border-radius:999px;padding:1px 6px;font-weight:700">New</span></span>';
-    else h+='<span class="meta">'+c.ex.length+' exhibit'+(c.ex.length>1?'s':'')+'</span>';
-    h+='<span class="chev">▸</span></button>';
-    h+='<div class="carbody"><div class="cardesc">'+esc(c.desc)+(c.id==="luggage"&&S.luggage?' '+esc(c.openNote):'')+'</div>';
-    if(locked){ h+='<div class="locknote">🔒 '+esc(c.lockedNote)+'</div>'; }
-    else {
-      h+='<div class="exlist">';
-      c.ex.forEach(function(en){ var ex=EXHIBITS[en];
-        h+='<button class="exbtn" data-ex="'+en+'"><span class="ei">'+en+'</span><span>'+esc(ex.title)+'</span><span class="ek">'+esc(ex.kind)+'</span></button>'; });
-      h+='</div>';
-    }
-    h+='</div></div>';
-  });
-  return h;
-}
-function renderSuspects(){
-  var v=VICTIM;
-  var h='<h3 class="pt">The passengers</h3><div class="pintro">Eight passengers. Eight sworn alibis. One of them is a lie. Mark each suspect as you go.</div>';
-  h+='<div class="susgrid">';
-  h+='<div class="sus victim"><img class="ph" src="'+v.img+'" alt="'+esc(v.name)+'">'+
-     '<div class="vbody"><div class="vt">'+esc(v.name)+' <span style="color:var(--danger);font-size:11px">· Victim</span></div>'+
-     '<div class="vs">“'+esc(v.song)+'”</div><div class="vd">'+esc(v.desc)+'</div></div></div>';
-  SUSPECTS.forEach(function(s){
-    var mk=S.marks[s.id]||"";
-    h+='<button class="sus '+(mk?("m-"+mk):"")+'" data-sus="'+s.id+'">'+
-       '<span class="mk"></span>'+
-       '<img class="ph" src="'+s.img+'" alt="'+esc(s.name)+'" loading="lazy">'+
-       '<div class="nm">'+esc(s.name)+'</div><div class="wh">'+esc(s.where)+'</div></button>';
-  });
-  h+='</div>';
-  return h;
-}
-function renderCaseFile(){
-  var h='<h3 class="pt">Case file</h3>';
-  h+='<div class="cfblock"><div class="section-title">The Conductor\'s notice</div>'+
-     '<div class="clip"><div class="ch">The Polar Express · Official Notice</div>'+
-     '<p>At 11:15 PM hot cocoa service began. At 11:30 the lights flickered and Frosty went to check the electrical box in the Coal Room. He never came back. At midnight Scrooge found him melted. At 12:01 AM the ice storm locked the train down. The killer is still on this train.</p>'+
-     '<div class="cap">Signed, The Conductor · Lockdown 12:01 AM</div></div></div>';
-  h+='<div class="cfblock"><div class="section-title">What we know for sure</div><ul class="timeline">';
-  TIMELINE.forEach(function(r){ h+='<li><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>'; });
-  h+='</ul></div>';
-  h+='<div class="cfblock" id="politicsClip"><div class="section-title">From the Politics page</div>'+
-     '<div class="clip"><div class="ch">The Edge · Politics</div>'+
-     '<h4>Notice from the Conductor</h4>'+
-     '<p>Due to dangerous ice, the caboose platform of the Polar Express was sealed at 11:00 PM on Christmas Eve. No passenger may step outside for any reason until the train reaches the North Pole.</p>'+
-     '<div class="cap">The bottom of the Politics page in the printed paper. Have a copy? Check it there too.</div></div></div>';
-  h+='<div class="cfblock"><div class="section-title">The rules</div><div class="rules" style="margin:0"><ol>';
-  RULES.forEach(function(r){ h+='<li>'+esc(r)+'</li>'; });
-  h+='</ol></div></div>';
-  return h;
-}
-function wireInv(){
-  $all("#invpanel .carhead").forEach(function(b){
-    b.addEventListener("click", function(){
-      var id=this.getAttribute("data-car");
-      if(this.getAttribute("data-locked")==="1"){ toast("Catch the liar in Flag 4 to open the Luggage Car."); return; }
-      S.openCars[id]=!S.openCars[id]; renderInv();
-    });
-  });
-  $all("#invpanel .exbtn").forEach(function(b){
-    b.addEventListener("click", function(){ openExhibit(+this.getAttribute("data-ex")); });
-  });
-  $all("#invpanel .sus[data-sus]").forEach(function(b){
-    b.addEventListener("click", function(){ openSuspect(this.getAttribute("data-sus")); });
-  });
-}
-
-function openModal(html){ $("#mbody").innerHTML=html; $("#modal").classList.add("open"); $("#modal .box").scrollTop=0; }
-function closeModal(){ $("#modal").classList.remove("open"); }
-$("#mclose").addEventListener("click", closeModal);
-$("#modal").addEventListener("click", function(e){ if(e.target===this) closeModal(); });
-document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeModal(); });
-function openExhibit(n){
-  var ex=EXHIBITS[n]; if(!ex) return;
-  var h='<div class="exhdr"><span class="ei">Exhibit '+ex.n+'</span><span class="ek">'+esc(ex.kind)+' · '+esc(ex.place)+'</span></div>';
-  h+='<h3 class="ext">'+esc(ex.title)+'</h3>';
-  if(ex.type==="doc"){ h+=DOCS[n]; h+='<div class="excap center">'+esc(ex.caption)+'</div>'; }
-  else {
-    h+='<div class="photoframe"><img src="'+ex.img+'" alt="'+esc(ex.alt||ex.title)+'"><div class="plabel">Exhibit '+ex.n+' · '+esc(ex.place)+'</div></div>';
-    h+='<div class="excap">'+esc(ex.caption)+'</div>';
-  }
-  openModal(h);
-}
-function openSuspect(id){
-  var s=suspectById(id); if(!s) return;
-  var h='<div class="exhdr"><span class="ei" style="background:var(--muted)">'+esc(s.initials)+'</span><span class="ek">Suspect · says '+esc(s.where)+'</span></div>';
-  h+='<h3 class="ext">'+esc(s.name)+'</h3>';
-  h+='<div class="photoframe" style="max-width:260px"><img src="'+s.img+'" alt="'+esc(s.name)+'"><div class="plabel">“'+esc(s.song)+'”</div></div>';
-  h+='<div class="excap"><b>'+esc(s.role)+'</b></div>';
-  h+='<div class="excap" style="margin-top:10px"><b style="color:var(--gold)">Says they were:</b> '+esc(s.where)+'</div>';
-  h+='<div class="clip" style="margin-top:12px"><div class="ch">Sworn alibi</div><p>“'+esc(s.alibi)+'”</p></div>';
-  h+='<div style="margin-top:14px"><div class="section-title">Mark this suspect</div><div class="clueactions" id="markRow">'+
-     markBtn("unsure","Unsure",S.marks[id])+markBtn("cleared","Cleared",S.marks[id])+markBtn("suspicious","Suspicious",S.marks[id])+'</div></div>';
-  openModal(h);
-  $all("#markRow .mini").forEach(function(b){
-    b.addEventListener("click", function(){
-      var m=this.getAttribute("data-mark");
-      S.marks[id] = (S.marks[id]===m)? "" : m;
-      openSuspect(id); renderInv();
-      if(FLAGS[S.cur].type==="suspect" && S.flags[S.cur].status==="open") renderFlag();
-    });
-  });
-}
-function markBtn(m,label,cur){
-  var active = cur===m;
-  var color = m==="cleared"?"var(--green)":(m==="suspicious"?"var(--danger)":"var(--gold)");
-  return '<button class="mini" data-mark="'+m+'" style="'+(active?'border-color:'+color+';color:'+color+';background:rgba(255,255,255,.05)':'')+'">'+(active?'● ':'')+esc(label)+'</button>';
-}
-function followLink(go){
-  var kind=go[0];
-  if(kind==="ex"){
-    var en=go[1];
-    var car=CARS.filter(function(c){return c.ex.indexOf(en)>=0;})[0];
-    S.invTab="train"; if(car){ S.openCars[car.id]=true; }
-    setView("train");
-    setTimeout(function(){ openExhibit(en); }, 80);
-  } else if(kind==="car"){ S.invTab="train"; S.openCars[go[1]]=true; setView("train"); }
-  else if(kind==="sus"){ S.invTab="suspects"; setView("suspects"); setTimeout(function(){ openSuspect(go[1]); }, 80); }
-  else if(kind==="inv"){
-    S.invTab=go[1]; setView(go[1]);
-    if(go[1]==="casefile" && go[2]==="politics"){
-      setTimeout(function(){ var p=$("#politicsClip"); if(p) p.scrollIntoView({behavior:"smooth",block:"center"}); }, 150);
-    }
-  }
-}
-
-var _toastT=null;
-function toast(msg){
-  var t=$("#toast"); t.textContent=msg; t.classList.add("show");
-  clearTimeout(_toastT); _toastT=setTimeout(function(){ t.classList.remove("show"); }, 2200);
-}
+/* ===== RESULT ===== */
+function totalStars(){ var t=0; S.flags.forEach(function(f){t+=f.stars;}); return t; }
+function solvedCount(){ var n=0; S.flags.forEach(function(f){ if(f.status==="captured")n++; }); return n; }
+function rankFor(st){ for(var i=0;i<RANKS.length;i++){ if(st>=RANKS[i].min) return RANKS[i]; } return RANKS[RANKS.length-1]; }
 
 function endGame(won){
   if(S.over) return;
-  S.over=true; S.won=won;
-  clearInterval(S.timer);
-  renderEnd(won); showScreen("end");
+  S.over=true; S.won=won; clearInterval(S.timer);
+  $("#caseStamp").textContent= won?"Closed · Solved":"Cold · Unsolved";
+  $("#caseStamp").classList.toggle("closed", won);
+  renderResult(won); showCaseScreen("result");
 }
-function totalStars(){ var t=0; S.flags.forEach(function(f){ t+=f.stars; }); return t; }
-function solvedCount(){ var n=0; S.flags.forEach(function(f){ if(f.status==="captured") n++; }); return n; }
-function rankFor(stars){ for(var i=0;i<RANKS.length;i++){ if(stars>=RANKS[i].min) return RANKS[i]; } return RANKS[RANKS.length-1]; }
-function renderEnd(won){
+function renderResult(won){
   var stars=totalStars(), solved=solvedCount(), rank=rankFor(stars), spare=mmss(S.remaining);
-  var h='<div class="endwrap">';
-  h+='<img class="endart" src="img/'+(won?'ending-win.webp':'ending-lose.webp')+'" alt="'+(won?'The Polar Express at the North Pole':'The Express pulling in, the killer gone')+'">';
+  var h='<img class="endart" src="img/'+(won?'ending-win.webp':'ending-lose.webp')+'" alt="'+(won?'The Polar Express at the North Pole':'The Express pulling in, the killer gone')+'">';
   h+='<div class="endkick '+(won?'win':'lose')+'">'+(won?'Case closed.':'Time\'s up.')+'</div>';
-  h+='<h2 class="et">'+(won?'You caught the killer.':'The Express has arrived.')+'</h2>';
+  h+='<div class="et">'+(won?'You caught the killer.':'The Express has arrived.')+'</div>';
   h+='<div class="endstamp '+(won?'win':'lose')+'"><span>'+(won?'Solved':'Late')+'</span></div>';
   if(won){
-    h+='<div class="endstory">'+
-      '<p>The Polar Express hisses to a stop at the North Pole. Before the doors even open, a squad of Santa\'s elves is waiting on the platform. They walk right past the cheering passengers, straight to Buddy, and lead him away in candy-cane cuffs.</p>'+
-      '<p>Then the head elf scoops Frosty\'s puddle into a drift of fresh North Pole snow and sets his magic hat on top. There\'s a puff of cold air and a flash of light. Frosty blinks, shakes the snow off his scarf, and grins. <span class="q">“Did I miss Santa?”</span></p>'+
+    h+='<div class="endstory"><p>The Polar Express hisses to a stop at the North Pole. Before the doors even open, a squad of Santa\'s elves is waiting. They walk right past the cheering passengers, straight to Buddy, and lead him away in candy-cane cuffs.</p>'+
+      '<p>Then the head elf scoops Frosty\'s puddle into a drift of fresh North Pole snow and sets his magic hat on top. A puff of cold air, a flash of light. Frosty blinks, shakes off his scarf, and grins. <span class="q">"Did I miss Santa?"</span></p>'+
       '<p>He didn\'t. Santa steps onto the platform, looks straight at you, and smiles. It seems he\'s found his new Special Helper.</p></div>'+
       '<div class="endlast">Merry Christmas, Detective.</div>';
   } else {
-    h+='<div class="endstory">'+
-      '<p>The brakes scream, the lockdown lifts, and every door on the Polar Express slides open at once. Passengers pour onto the platform, straight into a crowd of a thousand cheerful elves.</p>'+
+    h+='<div class="endstory"><p>The brakes scream, the lockdown lifts, and every door slides open at once. Passengers pour onto the platform, straight into a crowd of a thousand cheerful elves.</p>'+
       '<p>Somewhere in that sea of pointy hats is a killer. By the time the Conductor blows his whistle, the killer is gone.</p>'+
       '<p>On the frosted window of the Coal Room, someone has drawn a smiley face in maple syrup.</p></div>'+
       '<div class="endlast">Ride again and beat the train to the North Pole.</div>';
   }
-  h+='<div class="resultticket"><div class="rt-h">The Edge · Murder Mystery · No. 1225</div><div class="flagresults">';
-  S.flags.forEach(function(f,i){
-    var res = f.status==="captured" ? ("★"+f.stars) : (f.status==="forfeit"? "✕" : "—");
-    h+='<div class="fr"><b>Flag '+FLAGS[i].n+'</b>'+esc(FLAGS[i].label)+' <span class="fs">'+res+'</span></div>';
+  // lineup
+  h+='<div class="section-title">The lineup</div><div class="lineup" id="lineup">';
+  SUSPECTS.forEach(function(s){
+    h+='<div class="mug '+(s.guilty&&won?'guilty':'')+'"><div class="face"><img src="'+s.img+'" alt="'+esc(s.name)+'">'+
+       (won?(s.guilty?'<span class="gstamp">GUILTY</span>':'<span class="cleared">CLEARED</span>'):'')+'</div>'+
+       '<div class="nm">'+esc(s.name)+'</div><div class="tg">'+esc(s.tag)+'</div></div>';
   });
-  h+='</div></div>';
-  h+='<div class="card rankcard"><div class="rl">Your rank</div>'+
-     '<div class="starsbig">'+bigStars(stars)+'</div>'+
-     '<div class="rank">'+esc(rank.name)+'</div>'+
-     '<div class="rsub">'+esc(rank.sub)+'</div>'+
+  h+='</div>';
+  // rank
+  h+='<div class="rankcard"><div class="rl">Your rank</div><div class="starsbig">'+bigStars(stars)+'</div>'+
+     '<div class="rank">'+esc(rank.name)+'</div><div class="rsub">'+esc(rank.sub)+'</div>'+
      '<div class="rsub" style="margin-top:8px">'+stars+' / 15 stars · '+solved+' / 5 flags solved</div>'+
      (won?'<div class="spare">Pulled in with '+spare+' to spare</div>':'')+'</div>';
-  h+='<div class="endactions">'+
-     '<button class="mini gold" id="copyResult">📋 Copy my result</button>'+
-     '<button class="bigbtn ghost" id="rideAgain" style="padding:12px 22px;font-size:15px">↻ Ride again</button></div>';
-  h+='<div class="reveal" id="reveal"><button id="revealToggle"><span>What really happened</span><span>＋</span></button><div class="rc">'+
-     '<h4>The real timeline</h4><ul class="timeline">';
+  // sign the file → board
+  h+='<div class="namewrap"><label for="nameIn">Sign the file — name or initials</label>'+
+     '<div class="answer-row"><input class="code-in" id="nameIn" maxlength="18" placeholder="e.g. J.R. / RILEY M." autocomplete="off"><button class="mini gold" id="postBtn">Post to the Board</button></div>'+
+     '<div class="nerr" id="nameErr"></div></div>';
+  h+='<div class="endactions"><button class="mini" id="copyResult">📋 Copy my result</button><button class="mini" id="rideAgain">↻ Ride again</button></div>';
+  // reveal
+  h+='<div class="reveal" id="reveal"><button id="revealToggle"><span>What really happened</span><span>＋</span></button><div class="rc"><h4>The real timeline</h4><ul class="timeline">';
   REAL_TIMELINE.forEach(function(r){ h+='<li><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>'; });
   h+='</ul><h4>All five answers</h4>';
-  FLAGS.forEach(function(f){
-    h+='<div style="margin-bottom:12px"><div style="font-family:Oswald;color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.08em">Flag '+f.n+' · '+esc(f.title)+'</div>'+
-       '<div style="font-weight:700;margin:2px 0">'+esc(f.answer)+'</div>'+
-       '<div style="font-size:13.5px;color:var(--muted);line-height:1.6">'+esc(f.exp)+'</div></div>';
+  FLAGS.forEach(function(f){ h+='<div style="margin-bottom:11px"><div style="font-family:Oswald;color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.08em">Flag '+f.n+' · '+esc(f.title)+'</div><div style="font-weight:700;margin:2px 0">'+esc(f.answer)+'</div><div style="font-size:13px;color:var(--muted);line-height:1.6">'+esc(f.exp)+'</div></div>'; });
+  h+='</div></div>';
+  $("#result").innerHTML=h;
+  requestAnimationFrame(function(){ var lu=$("#lineup"); if(lu) lu.classList.add("reveal"); });
+
+  var spareVal=spare, starsVal=stars, rankVal=rank.name;
+  $("#postBtn").addEventListener("click", function(){
+    var name=$("#nameIn").value.trim();
+    if(!name){ $("#nameErr").textContent="Sign the file before posting."; $("#nameIn").focus(); return; }
+    var board=loadBoard(); var entry={id:"e"+Date.now()+Math.floor(Math.random()*1000), name:name, stars:starsVal, left:S.remaining, won:won, ts:Date.now()};
+    board.push(entry); saveBoard(board); lastEntryId=entry.id; showTab("board");
   });
-  h+='</div></div></div>';
-  $("#end").innerHTML=h;
   $("#rideAgain").addEventListener("click", function(){ if(guard())return; toBrief(); });
-  $("#revealToggle").addEventListener("click", function(){
-    $("#reveal").classList.toggle("open");
-    this.lastElementChild.textContent = $("#reveal").classList.contains("open")?"－":"＋";
-  });
+  $("#revealToggle").addEventListener("click", function(){ $("#reveal").classList.toggle("open"); this.lastElementChild.textContent=$("#reveal").classList.contains("open")?"－":"＋"; });
   $("#copyResult").addEventListener("click", function(){
-    var txt = won
-      ? "I solved Murder on the Polar Express with "+spare+" to spare. "+stars+"/15 stars: "+rank.name+". Can you catch the killer? Play it on The Edge at eastlakenewsnetwork.com"
-      : "The Polar Express beat me to the North Pole. "+stars+"/15 stars. Can you catch the killer before it arrives? Play it on The Edge at eastlakenewsnetwork.com";
+    var txt=won?("I solved Murder on the Polar Express with "+spareVal+" to spare. "+starsVal+"/15 stars: "+rankVal+". Can you catch the killer? Play it on The Edge at eastlakenewsnetwork.com")
+      :("The Polar Express beat me to the North Pole. "+starsVal+"/15 stars. Can you catch the killer before it arrives? Play it on The Edge at eastlakenewsnetwork.com");
     copyText(txt);
   });
-  saveBest(won, stars, rank.name, spare);
+  saveBest(won,stars,rank.name,spare);
 }
-function bigStars(stars){
-  var s="";
-  for(var i=0;i<15;i++){ s += (i<stars)?"★":'<span class="off">★</span>'; if(i===4||i===9) s+=" "; }
-  return s;
+function bigStars(n){ var s=""; for(var i=0;i<15;i++){ s+= i<n?"★":'<span class="off">★</span>'; if(i===4||i===9)s+=" "; } return s; }
+function copyText(t){ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){toast("Result copied!");},function(){fb(t);}); } else fb(t);
+  function fb(t){ var a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand("copy");toast("Result copied!");}catch(e){toast("Select and copy manually.");} document.body.removeChild(a); } }
+function saveBest(won,stars,rank,spare){ try{ var p=JSON.parse(localStorage.getItem("pe_best")||"null"); if(!p||stars>p.stars||(stars===p.stars&&won&&!p.won)){ localStorage.setItem("pe_best",JSON.stringify({stars:stars,rank:rank,won:won,spare:won?spare:null})); } }catch(e){} }
+
+/* ===== THE BOARD ===== */
+var lastEntryId=null, adminOn=false;
+function loadBoard(){ try{ return JSON.parse(localStorage.getItem(LB_KEY)||"[]"); }catch(e){ return []; } }
+function saveBoard(b){ try{ localStorage.setItem(LB_KEY, JSON.stringify(b)); }catch(e){} }
+function renderBoard(){
+  var board=loadBoard().slice().sort(function(a,b){ return (b.stars||0)-(a.stars||0) || (b.left||0)-(a.left||0) || a.ts-b.ts; });
+  var list=$("#lbList");
+  if(!board.length){ list.innerHTML='<div class="empty">No one has closed the case yet. Be the first name on the Board.</div>'; return; }
+  list.innerHTML=board.map(function(e,i){
+    var d=new Date(e.ts), when=d.toLocaleDateString(undefined,{month:"short",day:"numeric"});
+    var starStr=""; for(var k=0;k<15;k++){ if(k<(e.stars||0)) starStr+="★"; }
+    return '<li class="'+(e.id===lastEntryId?'you':'')+'"><span class="rk">'+(i+1)+'</span>'+
+      '<span class="who">'+esc(e.name)+'<small>'+(e.won?'Solved':'Late')+' · '+when+'</small></span>'+
+      '<span class="st" title="'+(e.stars||0)+'/15">'+(starStr||'—')+'</span>'+
+      '<span class="tm">'+(e.won?mmss(e.left||0)+' left':'—')+'</span>'+
+      (adminOn?'<button class="mini danger del" data-id="'+e.id+'">✕</button>':'')+'</li>';
+  }).join("");
+  if(adminOn){ $all("#lbList .del").forEach(function(b){ b.addEventListener("click", function(){ var next=loadBoard().filter(function(x){return x.id!==b.getAttribute("data-id");}); saveBoard(next); renderBoard(); }); }); }
 }
-function copyText(t){
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(t).then(function(){toast("Result copied!");},function(){fallbackCopy(t);});
-  } else fallbackCopy(t);
-}
-function fallbackCopy(t){
-  var ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select();
-  try{ document.execCommand("copy"); toast("Result copied!"); }catch(e){ toast("Select and copy manually."); }
-  document.body.removeChild(ta);
-}
-function saveBest(won, stars, rank, spare){
-  try{
-    var prev=JSON.parse(localStorage.getItem("pe_best")||"null");
-    if(!prev || stars>prev.stars || (stars===prev.stars && won && !prev.won)){
-      localStorage.setItem("pe_best", JSON.stringify({stars:stars, rank:rank, won:won, spare:won?spare:null}));
-    }
-  }catch(e){}
-}
+$("#adminToggle").addEventListener("click", function(){
+  if(!adminOn){ var p=prompt("Admin passphrase to manage the Board:"); if(p===null)return; if(norm(p)!==norm(ADMIN_PASS)){ alert("Wrong passphrase."); return; } adminOn=true; this.textContent="Done"; $("#clearBtn").classList.remove("hidden"); }
+  else { adminOn=false; this.textContent="Manage board"; $("#clearBtn").classList.add("hidden"); }
+  renderBoard();
+});
+$("#clearBtn").addEventListener("click", function(){ if(confirm("Clear the whole Board?")){ saveBoard([]); renderBoard(); } });
 </script>
 </body>
 </html>
