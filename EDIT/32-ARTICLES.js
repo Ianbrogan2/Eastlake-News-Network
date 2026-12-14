@@ -40,7 +40,7 @@ var ENN_ARTICLES = {
       date: '2026-12-14',
       dateLabel: 'Dec 14, 2026',
       content: 'Our local Chick-fil-A closed on August 13 to undergo a major refresh and modernization project after operating for 20 years. The remodel includes a drive-thru upgrade — expanding to two lanes all the way around the building — as well as updated furniture and interior movements, while the indoor playground is staying.\n\nA large number of Chick-fil-A lovers resorted to different locations, such as the one in Spring Valley, about a 10-minute drive from the one here in Eastlake. Despite the new and improved Chick-fil-A our community gets to enjoy, the months spent waiting for this location to begin serving its signature chicken sandwiches had been irresistible. Charlotte Cox (10) stated that the easy access to delicious fast food was what she missed most, as well as the “taste of the chicken,” which is what makes our beloved Chick-fil-A so special to our vicinity. With the grand re-opening of this popular location — and the new holiday peppermint-flavored drinks — Chick-fil-A is sure to get a warm welcome back from the Eastlake community.',
-      featured: false,
+      featured: true,
       updatedAt: '2026-12-14T20:55:00.000Z'
     },
     {
@@ -54,7 +54,7 @@ var ENN_ARTICLES = {
       date: '2026-10-22',
       dateLabel: 'Oct 22, 2026',
       content: 'Newspaper’s newest Editor in Chief, Katerina Wright, constantly works behind the scenes to ensure our school successfully stays up to date with important events, figures, and traditions. \n\nWright joined the Newspaper industry 3 weeks into the school year as her best friend Nina inspired her to join. She believes the students in Newspaper have the potential to master creative journalism, and with two issues published, they have already proved their diligence and commitment. With the learning opportunities Wright is providing to these students , they have to find their way in expansive writing and thinking. There is plenty to look forward to from the Edge in the next months. \n\nAs someone who joined without any prior journalism experience, Wright faced the majority of the challenges some students are facing currently in the class. She claims that it was difficult learning the organization parts of Newspaper, specifically working the pages and making them come to life in order for it to “appeal” to the audience. As she holds her leadership role, she claims that she wasn’t ready for this commitment right away. She is still adjusting to work with a group of people twice as big as last year. As she handles the workload, she hopes for Newspaper to reach more students so they can see the hard work put in each issue and to win was the annual Newspaper fair contest in Del Mar. ',
-      featured: true,
+      featured: false,
       updatedAt: '2026-11-12T20:04:16.451Z'
     }
   ]
