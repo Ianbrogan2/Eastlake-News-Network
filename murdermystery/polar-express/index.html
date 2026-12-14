@@ -123,14 +123,15 @@
   .clocklabel{font-family:"Oswald";text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:var(--muted)}
   .clocktime{font-family:"Bebas Neue";font-size:38px;color:#fff;line-height:1}
   .clockbar.urgent .clocktime{color:var(--danger)}
-  .track{position:relative;height:28px;max-width:760px;margin:9px auto 0}
-  .track .rail{position:absolute;left:0;right:0;top:18px;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 18px)}
-  .track .ends{position:absolute;left:0;right:0;top:-2px;display:flex;justify-content:space-between;font-family:"Oswald";font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
-  .track .train{position:absolute;top:-2px;font-size:21px;transition:left .6s linear;transform:translateX(-50%)}
+  .track{max-width:760px;margin:12px auto 0}
+  .track .ends{display:flex;justify-content:space-between;font-family:"Oswald";font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+  .track .railwrap{position:relative;height:24px}
+  .track .rail{position:absolute;left:0;right:0;top:50%;height:3px;border-radius:3px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 18px)}
+  .track .train{position:absolute;top:50%;font-size:22px;transition:left .6s linear;transform:translate(-50%,-50%) scaleX(-1)}
   .clockbar.urgent .track .train{animation:chug .5s steps(2) infinite}
-  @keyframes chug{50%{transform:translateX(-50%) translateY(-2px)}}
+  @keyframes chug{50%{transform:translate(-50%,calc(-50% - 2px)) scaleX(-1)}}
   .lurch{animation:lurch .5s ease}
-  @keyframes lurch{20%{transform:translateX(-50%) translateX(14px)}100%{transform:translateX(-50%)}}
+  @keyframes lurch{20%{transform:translate(calc(-50% + 14px),-50%) scaleX(-1)}100%{transform:translate(-50%,-50%) scaleX(-1)}}
 
   /* ---------- flag card ---------- */
   .qmeta{display:flex;align-items:center;gap:10px;margin-bottom:8px}
@@ -304,9 +305,11 @@
             <div class="clocktime" id="clockTime">10:00</div>
           </div>
           <div class="track">
-            <div class="rail"></div>
             <div class="ends"><span>Lockdown 12:01 AM</span><span>North Pole</span></div>
-            <div class="train" id="train" style="left:0%">🚂</div>
+            <div class="railwrap">
+              <div class="rail"></div>
+              <div class="train" id="train" style="left:0%">🚂</div>
+            </div>
           </div>
         </div>
         <div class="file" id="qfile"><span class="pin"></span><div id="qslot"></div></div>
