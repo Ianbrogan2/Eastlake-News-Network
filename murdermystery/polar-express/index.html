@@ -264,7 +264,7 @@
       <img src="img/ticket.webp" alt="Golden boarding ticket: The Edge Murder Mystery, No. 1225, Admit one, Departs 11:30 PM, Arrives North Pole" width="520">
       <span class="ticketHint" id="ticketHint">Tap your ticket to board →</span>
     </button>
-    <p class="paper-note">📰 <b>Play with your printed copy of The Edge.</b> The eight statements and all the evidence are on page 11 (and the Conductor's notice is on the Politics page). Keep it beside you — this screen is just the clock and the questions.</p>
+    <p class="paper-note">📰 <b>Play with your printed copy of The Edge.</b> The Conductor's notice, the eight statements and all the evidence are on page 11. Keep it beside you — this screen is just the clock and the questions.</p>
   </section>
 
   <!-- ===== GAME (masthead + tabs) ===== -->
@@ -398,10 +398,10 @@ var FLAGS = [
       nutcracker:"He signed the Toy Car inventory every ten minutes.",
       grinch:"The porter caught the Grinch in the Sleeper Car at 11:40 — guilty of stealing ornaments, not murder."
     },
-    clue1:"One suspect swears they were somewhere nobody could be tonight. Check the whole newspaper, not just page 11.",
-    clue2:"The notice on the Politics page says the caboose platform was sealed at 11:00 PM because of the ice. One alibi puts someone out there anyway.",
+    clue1:"One suspect swears they were somewhere nobody could be tonight. Re-read the Conductor's notice at the top of your page.",
+    clue2:"The Conductor's notice says the caboose platform was sealed at 11:00 PM because of the ice — no one could step outside after that. One alibi puts someone out there anyway.",
     answer:"Buddy the Elf.",
-    exp:"Buddy swears he spent cocoa service out on the caboose platform. But the Conductor sealed that platform at 11:00 PM (Politics page), so nobody could step outside. The tab shows Buddy gone from 11:20 to 11:50, his cocoa ordered with extra maple syrup, and the shovel covered in small sticky handprints. Buddy the Elf is lying." },
+    exp:"Buddy swears he spent cocoa service out on the caboose platform. But the Conductor sealed that platform at 11:00 PM, so nobody could step outside. The tab shows Buddy gone from 11:20 to 11:50, his cocoa ordered with extra maple syrup, and the shovel covered in small sticky handprints. Buddy the Elf is lying." },
 
   { n:5, title:"The Motive", type:"choice",
     q:"Why would Santa's biggest fan stop a train full of people from reaching Santa?",
@@ -490,6 +490,7 @@ function toBrief(){
     '<div class="nhead">The Polar Express · Christmas Eve · 12:01 AM</div>'+
     '<h3>Official Notice</h3><div class="issued">Issued by the Conductor</div>'+
     '<p>Tonight\'s passengers boarded the Polar Express to meet Santa, face to face, at the North Pole.</p>'+
+    '<p>Because of the ice, I sealed the caboose platform at 11:00 PM. No one has been able to step outside since.</p>'+
     '<p>At 11:15 PM, hot cocoa service began in the Dining Car. Fifteen minutes later the lights began to flicker. Frosty the Snowman can\'t drink hot cocoa without melting, so he offered to go check the electrical box in the Coal Room.</p>'+
     '<p class="nevercame">He never came back.</p>'+
     '<p>At midnight, Ebenezer Scrooge went to see what was taking so long. He came back pale as a ghost. Frosty had melted into a puddle on the Coal Room floor.</p>'+
