@@ -53,6 +53,28 @@ var ENN_EDGE = {
   },
   issues: [
     {
+      id: '2026-12-14',
+      slug: '2026-12-14',
+      status: 'published',
+      issueTitle: 'Issue 3',
+      mainTitle: 'The Eastlake Edge',
+      subtitle: '',
+      issue: 3,
+      volume: 36,
+      year: 2026,
+      date: '2026-12-14',
+      dateLabel: 'Dec 14, 2026',
+      author: '',
+      editor: 'Katerina Wright',
+      description: 'The winter 2026 issue — Google’s AI ultimatum and what being “logged out” could mean for students, the honors-classes “all or nothing” debate, holiday budgeting on a teacher’s salary, student life and fall sports, VAPA keeping the flame alive, college corner and FAFSA, Day of the Dead entertainment, and the holiday Murder Mystery — Murder on the Polar Express.',
+      headline: 'Grounded, shut down, logged out: what’s going on?',
+      featured: false,
+      pages: 12,
+      pdf: '',
+      cover: 'issues/2026-12-14/cover.webp',
+      updatedAt: '2026-12-14T20:40:00.000Z'
+    },
+    {
       id: '2026-11-05',
       slug: '2026-11-05',
       status: 'published',
