@@ -9,6 +9,24 @@
 // ╚══════════════════════════════════════════════════════════════════╝
 var ENN_CASES = {
   games: [
+    /* Holiday special — runs as its own game at /murdermystery/polar-express/.
+       The engine (murdermystery/index.html) redirects ?game=polar-express there,
+       so this entry just lists the case on The Edge. */
+    {
+      slug: 'polar-express',
+      status: 'published',
+      isDefault: false,
+      title: 'Murder on the Polar Express',
+      subtitle: 'Holiday Murder Mystery · Frosty Melted',
+      kick: 'The Edge · Holiday Special',
+      tagline: 'Frosty the Snowman was found melted on the Coal Room floor of the Polar Express. Eight suspects, one locked-down train and ten minutes to name the killer before you reach the North Pole.',
+      caseNumber: 'EHS-1225',
+      updatedAt: '2026-12-14',
+      intro: null,
+      questions: [],
+      suspects: [],
+      win: {}
+    },
     {
       slug: 'eastlake-assassins',
       status: 'published',

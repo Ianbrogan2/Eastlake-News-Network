@@ -1,5 +1,7 @@
 <!-- Google Analytics 4 — one shared tag for the whole site (see /js/analytics.js) -->
 <script src="/js/analytics.js"></script>
+<!-- Holiday case "Murder on the Polar Express" is its own game; keep the printed QR link (?game=polar-express) working -->
+<script>(function(){try{var g=new URLSearchParams(location.search).get("game");if(g==="polar-express"){location.replace("polar-express/"+location.hash);}}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Eastlake Assassins</title>
@@ -494,7 +496,7 @@ body{padding-bottom:48px}                 /* clear the fixed ticker */
 </div>
 
 
-<script src="/EDIT/31-CASES.js?v=10"></script>
+<script src="/EDIT/31-CASES.js?v=11"></script>
 <script src="/EDIT/23-SECTIONS.js?v=2"></script>
 <script>
 /* Keep this standalone page's nav in sync with the site's page on/off switches. */
